@@ -14,26 +14,21 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-03 08:55:01
+<p><strong>Última actualización:</strong> 2026-12-03 16:08:35
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el conjunto de datos de telemetría de la estación meteorológica para extraer los siguientes indicadores clave:</p>
-<h3>1. Día más caluroso y más frío</h3>
+<p>Como analista de hardware IoT procesando este periodo de datos, aquí tienes el informe técnico extraído de las lecturas:</p>
+<h3>1. Día Más Caluroso y Más Frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>1 de diciembre de 2026</strong> (Registró la temperatura máxima absoluta en el <code>temp_sensor1</code> con <strong>25.7 °C</strong> a las 19:00 UTC).</li>
-<li><strong>Día más frío:</strong> <strong>28 de noviembre de 2026</strong> (Registró la temperatura mínima absoluta en el <code>temp_sensor3</code> con <strong>8.26 °C</strong> a las 13:00 UTC, con una media general nocturna muy baja en comparación a los demás días).</li>
+<li><strong>Día más caluroso:</strong> <strong>01 de diciembre de 2026</strong> (Registró los picos máximos de temperatura superando los $25.7^\circ\text{C}$ en el sensor principal durante la tarde).</li>
+<li><strong>Día más frío:</strong> <strong>30 de noviembre de 2026</strong> (Presentó los valores mínimos más bajos, con descensos de temperatura que llegaron a los $6.9^\circ\text{C}$ en el sensor 3 durante las primeras horas de la mañana).</li>
 </ul>
-<h3>2. Horas de mayor radiación</h3>
-<p>Los niveles máximos de energía (visible, infrarroja y UV) se concentran invariablemente en la franja horaria solar del mediodía y la tarde temprana:
-* <strong>Horas pico:</strong> Entre las <strong>17:00 UTC y las 19:00 UTC</strong> de cada jornada.
-* <strong>Máximo absoluto registrado:</strong> Ocurrió el <strong>1 de diciembre a las 18:00 UTC</strong>, alcanzando picos de:
-  * Radiación Infrarroja (IR): <strong>6173.22 W/m²</strong>
-  * Radiación Visible (Vis): <strong>712.08 W/m²</strong>
-  * Radiación UV: <strong>2.45</strong></p>
-<h3>3. Falla en sensores</h3>
-<p>Se detectaron anomalías críticas y comportamientos erráticos en el subsistema de medición ambiental:
-* <strong>Falla Crítica en el Sensor de Humedad:</strong> El sensor presenta un fallo sistemático o de desbordamiento de búfer. Constantemente emite valores negativos anómalos e imposibles (principalmente <strong><code>-999.9</code></strong>, además de <code>-343.8</code>, <code>-545.3</code> y <code>-888.1</code>), lo que indica un error de lectura por desconexión del pin, fallo en el conversor ADC o corrupción de trama en el nodo IoT.
-* <strong>Estabilidad térmica:</strong> Los sensores de temperatura (<code>temp_sensor1</code>, <code>temp_sensor2</code>, <code>temp_sensor3</code>) operan dentro de rangos lógicos y correlacionados, sin lecturas estancadas ni valores en ceros abruptos.</p>
+<h3>2. Horas de Mayor Radiación</h3>
+<p>Los picos máximos de radiación (visible, infrarroja y UV) ocurren de forma consistente en la franja horaria de <strong>17:00 a 19:00 UTC</strong>, alcanzando sus valores máximos absolutos alrededor de las <strong>18:00 UTC</strong> (con registros de radiación IR superiores a $6100\text{ W/m}^2$ y UV cercanos a $2.45$).</p>
+<h3>3. Falla en Sensores</h3>
+<p>Se detectan anomalías críticas y fallas intermitentes en la telemetría:
+* <strong>Sensor de Humedad:</strong> Presenta una falla severa y constante de calibración o lectura, arrojando valores negativos anómalos (principalmente ráfagas de <code>-999.9</code> y otros valores negativos altos entre el 28 de noviembre y el 3 de diciembre), lo que indica un fallo en el circuito de lectura del sensor (posible cortocircuito o saturación del ADC).
+* <strong>Desviación térmica:</strong> Los sensores de temperatura (1, 2 y 3) mantienen una jerarquía lógica de medición, pero el <code>sensor_3</code> muestra una caída sistemática de temperatura de ~1.5°C a 2°C respecto al <code>sensor_1</code>, sugiriendo un posible desvío en su termistor o mala ubicación térmica.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
