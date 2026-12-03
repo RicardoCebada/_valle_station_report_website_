@@ -14,33 +14,26 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-02 12:02:02
+<p><strong>Última actualización:</strong> 2026-12-03 08:55:01
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el conjunto de datos de los registros meteorológicos (del 26 de noviembre al 2 de diciembre de 2026). A continuación, presento los resultados estructurados:</p>
+<p>Como analista de hardware IoT, he procesado el conjunto de datos de telemetría de la estación meteorológica para extraer los siguientes indicadores clave:</p>
 <h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>1 de diciembre de 2026</strong>. Se registró la temperatura máxima global del periodo en el sensor principal con <strong>25.7 °C</strong> (a las 19:00 UTC).</li>
-<li><strong>Día más frío:</strong> <strong>30 de noviembre de 2026</strong>. Se registró la temperatura mínima global del periodo con <strong>7.48 °C</strong> en el sensor 3 (a las 09:00 UTC), manteniendo las temperaturas más bajas en promedio durante todo el día.</li>
+<li><strong>Día más caluroso:</strong> <strong>1 de diciembre de 2026</strong> (Registró la temperatura máxima absoluta en el <code>temp_sensor1</code> con <strong>25.7 °C</strong> a las 19:00 UTC).</li>
+<li><strong>Día más frío:</strong> <strong>28 de noviembre de 2026</strong> (Registró la temperatura mínima absoluta en el <code>temp_sensor3</code> con <strong>8.26 °C</strong> a las 13:00 UTC, con una media general nocturna muy baja en comparación a los demás días).</li>
 </ul>
-<hr />
 <h3>2. Horas de mayor radiación</h3>
-<p>Los picos máximos de radiación (Visible, Infrarroja y UV) ocurren de manera consistente en la franja horaria central del día, específicamente <strong>entre las 17:00 y las 19:00 UTC</strong> (coincidiendo con las horas de mayor insolación del mediodía solar en la ubicación del nodo). </p>
-<ul>
-<li><em>Ejemplo máximo (2026-12-01T18:00:00Z):</em><ul>
-<li><strong>Radiación Vis:</strong> 712.08 W/m²</li>
-<li><strong>Radiación IR:</strong> 6173.22 W/m²</li>
-<li><strong>Radiación UV:</strong> 2.45</li>
-</ul>
-</li>
-</ul>
-<hr />
+<p>Los niveles máximos de energía (visible, infrarroja y UV) se concentran invariablemente en la franja horaria solar del mediodía y la tarde temprana:
+* <strong>Horas pico:</strong> Entre las <strong>17:00 UTC y las 19:00 UTC</strong> de cada jornada.
+* <strong>Máximo absoluto registrado:</strong> Ocurrió el <strong>1 de diciembre a las 18:00 UTC</strong>, alcanzando picos de:
+  * Radiación Infrarroja (IR): <strong>6173.22 W/m²</strong>
+  * Radiación Visible (Vis): <strong>712.08 W/m²</strong>
+  * Radiación UV: <strong>2.45</strong></p>
 <h3>3. Falla en sensores</h3>
-<p>Se detectaron anomalías críticas e intermitencias operativas en los registros:</p>
-<ul>
-<li><strong>Sensor de Humedad (Falla Crítica):</strong> Presenta lecturas de valores negativos imposibles y errores de desbordamiento (ej. <code>-999.9</code>, <code>-560.26</code>, <code>-814.72</code>) de forma constante a partir del 27 de noviembre. Esto indica un <strong>fallo de hardware en el transductor de humedad</strong> (probablemente saturación del ADC, desconexión parcial o daño en el firmware de lectura del sensor DHT/SHT).</li>
-<li><strong>Sensores de Temperatura (Discrepancia interna):</strong> Aunque no fallan catastróficamente, se observa una diferencia térmica constante y lógica entre los tres sensores (<code>temp_sensor1</code> &gt; <code>temp_sensor2</code> &gt; <code>temp_sensor3</code>), lo que es normal por la ubicación física, pero requiere calibración para evitar desviaciones mayores a 2 °C.</li>
-</ul>
+<p>Se detectaron anomalías críticas y comportamientos erráticos en el subsistema de medición ambiental:
+* <strong>Falla Crítica en el Sensor de Humedad:</strong> El sensor presenta un fallo sistemático o de desbordamiento de búfer. Constantemente emite valores negativos anómalos e imposibles (principalmente <strong><code>-999.9</code></strong>, además de <code>-343.8</code>, <code>-545.3</code> y <code>-888.1</code>), lo que indica un error de lectura por desconexión del pin, fallo en el conversor ADC o corrupción de trama en el nodo IoT.
+* <strong>Estabilidad térmica:</strong> Los sensores de temperatura (<code>temp_sensor1</code>, <code>temp_sensor2</code>, <code>temp_sensor3</code>) operan dentro de rangos lógicos y correlacionados, sin lecturas estancadas ni valores en ceros abruptos.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
