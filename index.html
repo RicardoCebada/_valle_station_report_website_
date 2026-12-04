@@ -14,29 +14,22 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-04 15:50:02
+<p><strong>Última actualización:</strong> 2026-12-04 21:43:41
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el lote de datos proporcionado (correspondiente al periodo de análisis). A continuación, presento el diagnóstico técnico basado en las lecturas de los sensores:</p>
-<h3>1. Día Más Caluroso y Más Frío</h3>
+<p>Como analista de hardware IoT, he procesado el lote de datos proporcionado y aquí tienes el diagnóstico técnico:</p>
+<h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día Más Caluroso:</strong> <strong>1 de diciembre de 2026</strong>. <ul>
-<li><em>Evidencia:</em> Se registró la temperatura máxima absoluta del periodo a las 19:00 UTC, alcanzando los <strong>25.7 °C</strong> en el <code>temp_sensor1</code> (con promedios sostenidos por encima de los 25 °C entre las 18:00 y las 21:00 UTC).</li>
+<li><strong>Día más caluroso:</strong> <strong>1 de diciembre de 2026</strong> (Registró la temperatura máxima absoluta de todo el periodo, alcanzando los <strong>25.7 °C</strong> en el sensor principal a las 19:00 UTC).</li>
+<li><strong>Día más frío:</strong> <strong>30 de noviembre de 2026</strong> (Registró la temperatura mínima absoluta de todo el periodo, descendiendo hasta los <strong>7.48 °C</strong> en el sensor 3 a las 09:00 UTC).</li>
 </ul>
-</li>
-<li><strong>Día Más Frío:</strong> <strong>30 de noviembre de 2026</strong>.<ul>
-<li><em>Evidencia:</em> Las temperaturas mínimas globales descendieron hasta los <strong>6.95 °C</strong> en el <code>temp_sensor3</code> durante las primeras horas de la mañana (10:00 UTC), mostrando además las médias más bajas del ciclo analizado.</li>
-</ul>
-</li>
-</ul>
-<h3>2. Horas de Mayor Radiación</h3>
-<p>Los picos de radiación ocurren consistentemente en la franja del mediodía solar y la tarde temprana. Las horas críticas de mayor energía incidente son:
-*   <strong>Radiación Infrarroja (IR):</strong> El pico máximo se registra entre las <strong>17:00 y las 19:00 UTC</strong>, alcanzando valores extremos de hasta <strong>6,180 W/m²</strong> (el 2 de diciembre a las 18:00 UTC).
-*   <strong>Radiación Visible (VIS) y Ultravioleta (UV):</strong> Coinciden en la ventana de <strong>18:00 UTC</strong>, donde la luz visible alcanza hasta <strong>713.5 W/m²</strong> y el índice UV llega a su máximo de <strong>2.46</strong>.</p>
-<h3>3. Falla en Sensores</h3>
-<p>Se han detectado anomalías críticas que apuntan a fallas de hardware y corrupción de datos:
-*   <strong>Falla Crítica en Sensor de Humedad:</strong> El sensor de humedad presenta fallas intermitentes severas y <strong>lecturas fuera de rango físico</strong> (valores negativos imposibles como <code>-999.9</code> y caídas abruptas a <code>-827.6</code> o <code>-367.8</code>). Esto indica un error de lectura por desbordamiento de búfer, daño en el circuito analógico-digital (ADC) o pérdida de calibración del sensor higrométrico.
-*   <strong>Deriva Térmica:</strong> Los tres sensores de temperatura (<code>temp_sensor1</code>, <code>temp_sensor2</code>, <code>temp_sensor3</code>) muestran una jerarquía constante pero un delta de hasta <strong>2 °C</strong> entre el sensor 1 y el sensor 3 bajo las mismas condiciones ambientales, lo que sugiere la necesidad de recalibración por desgaste en el elemento termistor.</p>
+<h3>2. Horas de mayor radiación</h3>
+<p>Los picos máximos de radiación (Visible, Infrarroja y UV) se concentran invariablemente en la franja del mediodía solar de la tarde:
+*   <strong>Ventana horaria crítica:</strong> Entre las <strong>17:00 UTC y las 19:00 UTC</strong> (con un pico máximo absoluto global registrado a las <strong>18:00 UTC</strong>, donde la radiación IR supera los 6,180 W/m² y la UV alcanza los ~2.46).</p>
+<h3>3. Falla en sensores</h3>
+<p>Se detectaron anomalías críticas y lecturas fuera de rango (códigos de error típicos de hardware) en los siguientes componentes:
+*   <strong>Sensor de Humedad:</strong> Presenta fallas recurrentes y lecturas erróneas extremas con valores negativos imposibles (ej. <code>-999.9</code> y <code>-832.14</code> o <code>-552.78</code>), lo que indica un <strong>colapso en el conversor ADC o pérdida de comunicación I2C/analógica</strong> del higrómetro en múltiples registros (ej. días 29, 30 de noviembre y 1 de diciembre).
+*   <strong>Sensores de Temperatura (1, 2 y 3):</strong> Aunque operan dentro de rangos lógicos, se observa una degradación o desfase térmico constante donde el <code>temp_sensor3</code> siempre lee entre 1.5 °C y 2 °C por debajo del <code>temp_sensor1</code>, sugiriendo un <strong>problema de calibración o mala colocación de la pasta térmica</strong> en el nodo 3.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
