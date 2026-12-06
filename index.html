@@ -14,23 +14,22 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-06 16:18:21
+<p><strong>Última actualización:</strong> 2026-12-06 21:33:21
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el conjunto de datos proporcionado (correspondiente a los registros térmicos, barométricos y radiológicos disponibles). A continuación, presento el análisis estructurado:</p>
-<h3>1. Día Más Caluroso y Día Más Frío</h3>
+<p>Como analista de hardware IoT, he procesado el set de datos correspondiente al periodo analizado. A continuación, presento el reporte estructurado:</p>
+<h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>2026-12-05</strong> (Registró los picos térmicos más altos, alcanzando hasta los <strong>25.41 °C</strong> en el sensor principal).</li>
-<li><strong>Día más frío:</strong> <strong>2026-12-06</strong> (Presentó las temperaturas mínimas más bajas del periodo analizado, descendiendo hasta los <strong>8.67 °C</strong> en el sensor auxiliar).</li>
+<li><strong>Día más caluroso:</strong> <strong>6 de diciembre de 2026</strong> (Registró la temperatura máxima absoluta del periodo con <strong>26.24 °C</strong> en el sensor 1 a las 19:00).</li>
+<li><strong>Día más frío:</strong> <strong>2 de diciembre de 2026</strong> (Registró la temperatura mínima más baja del periodo con <strong>7.77 °C</strong> en el sensor 3 a las 13:00).</li>
 </ul>
-<h3>2. Horas de Mayor Radiación</h3>
-<p>La radiación (tanto visible, infrarroja como ultravioleta) sigue un comportamiento solar estándar, concentrando sus valores máximos en la franja del mediodía y la tarde temprana:
-*   <strong>Pico máximo de radiación:</strong> Entre las <strong>17:00 y las 19:00 UTC</strong>. 
-*   <em>Ejemplo de valores pico:</em> A las 18:00 UTC se registran los valores más altos de radiación infrarroja ($\approx 6180 \text{ W/m}^2$) y radiación UV ($\approx 2.46$).</p>
-<h3>3. Falla en Sensores</h3>
-<p>Se han detectado anomalías críticas en el hardware de adquisición de datos:
-*   <strong>Sensor de Humedad (Falla Crítica / Fuera de Rango):</strong> El sensor de humedad presenta lecturas con valores negativos físicamente imposibles para este parámetro (como <code>-367.81</code>, <code>-552.78</code>, e incluso el código de error <code>-999.90</code> sostenido durante varias horas el 2 de diciembre). Esto indica una <strong>falla de calibración, desconexión parcial o daño en el transductor de humedad</strong>.
-*   <strong>Coherencia Térmica:</strong> Los sensores de temperatura (<code>temp_sensor1</code>, <code>temp_sensor2</code>, <code>temp_sensor3</code>) muestran una jerarquía lógica coherente (el sensor 1 consistentemente más alto que el 3), lo que descarta fallas graves en el bus térmico, limitándose el problema principal al bloque higrométrico.</p>
+<h3>2. Horas de mayor radiación</h3>
+<p>Los niveles máximos de radiación (Visible, Infrarroja y UV) ocurren de forma consistente durante la franja central de la tarde debido a la incidencia solar directa:
+* <strong>Pico máximo:</strong> Entre las <strong>18:00 y 19:00 UTC</strong> (Se alcanzan los valores máximos de radiación IR superando los <strong>6,180 W/m²</strong> y radiación UV por encima de <strong>2.45</strong>).</p>
+<h3>3. Falla en sensores</h3>
+<p>Se detectaron anomalías críticas y lecturas fuera de rango que evidencian fallas en el hardware:
+* <strong>Sensor de Humedad:</strong> Presenta fallas graves y recurrentes (posible daño en el elemento sensible, pérdida de calibración o falsos contactos). Arroja valores negativos físicamente imposibles (ej. <strong>-999.9%</strong>, <strong>-832.14%</strong> y <strong>-720.33%</strong>), lo que indica saturación por error de lectura o desconexión del bus de datos del sensor.
+* <strong>Sensores de Temperatura (1, 2 y 3):</strong> Funcionan correctamente y muestran una correlación térmica lógica, aunque el <em>Sensor 3</em> registra consistentemente entre 1 °C y 2 °C menos que el <em>Sensor 1</em>, sugiriendo una ligera deriva en la calibración que requiere revisión de campo.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
