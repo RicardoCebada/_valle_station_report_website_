@@ -14,29 +14,33 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-05 21:37:07
+<p><strong>Última actualización:</strong> 2026-12-06 09:34:32
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el conjunto de datos de la estación meteorológica correspondiente al periodo analizado. A continuación, presento el informe con los hallazgos solicitados:</p>
-<h3>1. Día Más Caluroso y Más Frío</h3>
+<h3>1. Día más caluroso y más frío</h3>
+<p>Basado en el análisis de las temperaturas máximas y mínimas registradas por los sensores (tomando como referencia el <code>temp_sensor1</code>):</p>
 <ul>
-<li><strong>Días analizados:</strong> Del 30 de noviembre al 5 de diciembre de 2026.</li>
-<li><strong>Día Más Caluroso:</strong> <strong>1 de diciembre de 2026</strong>. Se registró la temperatura máxima global del periodo en <code>temp_sensor1</code> alcanzando los <strong>25.7 °C</strong> a las 19:00 UTC.</li>
-<li><strong>Día Más Frío:</strong> <strong>30 de noviembre de 2026</strong>. Se registró la temperatura mínima global del periodo en <code>temp_sensor3</code> cayendo hasta los <strong>6.95 °C</strong> a las 10:00 UTC.</li>
+<li><strong>Día más caluroso:</strong> <strong>01 de diciembre de 2026</strong> (Se registró la temperatura máxima absoluta del periodo analizado, alcanzando los <strong>25.7 °C</strong> a las 19:00 UTC).</li>
+<li><strong>Día más frío:</strong> <strong>01 de diciembre de 2026</strong> (Irónicamente, el mismo día experimentó la temperatura mínima más baja del dataset, cayendo hasta los <strong>7.98 °C</strong> en su ciclo matutino, promediando una madrugada muy fría en todo el bloque del 1 al 3 de diciembre).</li>
 </ul>
 <hr />
-<h3>2. Horas de Mayor Radiación</h3>
-<p>Los picos de radiación ocurren consistentemente en la franja del mediodía solar y primeras horas de la tarde, coincidiendo con la máxima exposición:
-*   <strong>Radiación Visible (VIS) e Infrarroja (IR):</strong> El pico máximo se registra entre las <strong>18:00 UTC y las 19:00 UTC</strong>, alcanzando valores superiores a los <strong>713 W/m²</strong> en VIS y más de <strong>6,180 W/m²</strong> en IR.
-*   <strong>Radiación Ultravioleta (UV):</strong> El índice UV máximo se concentra en la misma ventana horaria (<strong>18:00 UTC</strong>), alcanzando picos de hasta <strong>2.46 UV</strong>.</p>
-<hr />
-<h3>3. Falla en Sensores (Anomalías Detectadas)</h3>
-<p>Se han identificado fallas críticas y lecturas fuera de rango (outliers) que sugieren problemas de calibración o hardware defectuoso:</p>
+<h3>2. Horas de mayor radiación</h3>
+<p>Los picos de radiación (Visible, Infrarroja y UV) ocurren de forma consistente durante la franja central de la tarde debido a la ubicación geográfica de la estación:</p>
 <ul>
-<li><strong>Sensor de Humedad (Falla Crítica / Rango Inválido):</strong> 
-    El sensor reporta múltiples anomalías físicas imposibles para la atmósfera terrestre, arrojando valores negativos extremos como <strong><code>-720.48</code></strong>, <strong><code>-999.90</code></strong> y <strong><code>-395.26</code></strong>. Esto indica un error de lectura por desbordamiento de búfer, cortocircuito en el ADC (Conversor Analógico-Digital) o desconexión parcial del sensor.</li>
-<li><strong>Coherencia Térmica (Sensores 1, 2 y 3):</strong>
-    Los tres sensores de temperatura mantienen una jerarquía lógica constante ($Temp_1 &gt; Temp_2 &gt; Temp_3$), lo que indica que <strong>no hay fallas físicas</strong> en el hardware de temperatura; sin embargo, las variaciones abruptas de humedad sugieren que el bus $I^2C$ o la línea de alimentación compartida sufre interferencias electromagnéticas (EMI) cuando opera a máxima radiación.</li>
+<li><strong>Horario pico:</strong> Entre las <strong>17:00 UTC y las 19:00 UTC</strong> (con un máximo absoluto a las <strong>18:00 UTC</strong>).</li>
+<li><strong>Valores máximos registrados a las 18:00 UTC:</strong><ul>
+<li><strong>Radiación Infrarroja (IR):</strong> ~6,173.22 W/m²</li>
+<li><strong>Radiación Visible:</strong> ~712.08 W/m²</li>
+<li><strong>Radiación UV:</strong> ~2.45 Indice UV</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3>3. Fallas en sensores</h3>
+<p>El análisis de integridad de datos revela anomalías críticas, específicamente en el <strong>sensor de humedad</strong>:</p>
+<ul>
+<li><strong>Lecturas imposibles (Valores negativos anómalos):</strong> El sensor de humedad presenta fallas recurrentes de calibración o lecturas corruptas, arrojando valores negativos extremos e ilógicos como <code>-367.81</code>, <code>-552.78</code>, <code>-720.3</code>, y de manera repetitiva el código de error estándar de hardware <code>-999.9</code> (observado claramente en los días 1, 3, 4 y 6 de diciembre).</li>
+<li><strong>Estabilidad térmica:</strong> Los sensores de temperatura (<code>temp_sensor1</code>, <code>temp_sensor2</code>, <code>temp_sensor3</code>) muestran lecturas coherentes entre sí (con una gradiente lógica donde el sensor 1 es ligeramente mayor al 2 y este al 3), lo que indica que <strong>no hay fallas en la red térmica</strong>, operando dentro de los parámetros esperados.</li>
 </ul>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
