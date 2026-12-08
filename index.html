@@ -14,25 +14,31 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-07 20:41:44
+<p><strong>Última actualización:</strong> 2026-12-08 03:15:08
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Aquí tienes el informe de análisis de los datos del hardware IoT:</p>
+<p>Como analista de hardware IoT, he procesado el conjunto de datos correspondiente al período registrado (diciembre de 2026). A continuación, presento el informe técnico solicitado:</p>
 <h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>6 de diciembre de 2026</strong> (Registró la temperatura máxima absoluta en el <code>temp_sensor1</code> con <strong>26.24 °C</strong> a las 19:00 UTC).</li>
-<li><strong>Día más frío:</strong> <strong>2 de diciembre de 2026</strong> (Registró la temperatura mínima en el <code>temp_sensor3</code> con <strong>7.77 °C</strong> a las 13:00 UTC).</li>
+<li><strong>Día más caluroso:</strong> <strong>6 de diciembre de 2026</strong><ul>
+<li><em>Métrica:</em> Registró las temperaturas máximas más altas del periodo en todos los sensores, alcanzando un pico de <strong>26.24 °C</strong> (<code>temp_sensor1</code> a las 19:00 UTC).</li>
 </ul>
-<hr />
+</li>
+<li><strong>Día más frío:</strong> <strong>2 de diciembre de 2026</strong><ul>
+<li><em>Métrica:</em> Presentó los registros más bajos al inicio de la ventana de análisis, con temperaturas mínimas que descendieron hasta los <strong>7.77 °C</strong> (<code>temp_sensor3</code> a las 13:00 UTC).</li>
+</ul>
+</li>
+</ul>
 <h3>2. Horas de mayor radiación</h3>
-<p>Los niveles máximos de radiación (tanto visible, infrarroja como UV) se concentran consistentemente en la franja vespertina:
-* <strong>Pico máximo:</strong> Entre las <strong>18:00 UTC y las 19:00 UTC</strong> de cada día.
-* <em>Ejemplo (02 de Dic):</em> A las 18:00 UTC se registró la radiación IR más alta del periodo con <strong>6,180.94 W/m²</strong>, radiación VIS de <strong>713.54 W/m²</strong> y UV de <strong>2.46 unidades</strong>.</p>
-<hr />
+<p>Los niveles de radiación (Visible, Infrarroja y Ultravioleta) siguen un ciclo solar diurno constante. Las horas pico de mayor energía incidente se concentran entre las <strong>17:00 UTC y las 19:00 UTC</strong> (coincidiendo con el mediodía solar local). 
+*   <strong>Radiación Visible (vis):</strong> Máximos de ~<strong>713.5 nits/lum</strong> a las 18:00 UTC.
+*   <strong>Radiación Infrarroja (ir):</strong> Picos máximos de hasta <strong>6,180.9 W/m²</strong> a las 18:00 UTC.
+*   <strong>Radiación UV:</strong> Valores máximos de <strong>2.46 UV Index</strong> registrados a las 18:00 UTC.</p>
 <h3>3. Falla en sensores</h3>
-<p>Se detectó una anomalía crítica en el <strong>sensor de humedad</strong> (<code>humedad</code>):
-* El sensor presenta lecturas con <strong>valores negativos extremos e imposibles</strong> físicamente para condiciones ambientales (por ejemplo, registros de <code>-362.33</code>, <code>-832.14</code> y hasta <code>-999.90</code>).
-* Estas fallas ocurren de forma intermitente (notablemente durante los días 3, 4, 5 y 6 de diciembre, principalmente entre las 08:00 y las 13:00 UTC), lo que indica un <strong>error de calibración, saturación del ADC (conversor analógico-digital) o un falso contacto</strong> en el hardware de adquisición de humedad.</p>
+<p>Se detectó una anomalía crítica y sistemática en el <strong>sensor de humedad</strong>:
+*   <strong>Tipo de falla:</strong> Lecturas fuera de rango físico (valores negativos extremos).
+*   <strong>Evidencia:</strong> El campo <code>humedad</code> reporta de forma repetitiva y anómala cifras como <code>-362.33</code>, <code>-832.14</code>, <code>-944.91</code> y el límite de calibración inferior de <code>-999.9</code> (por ejemplo, los días 3 y 5 de diciembre durante las horas matutinas).
+*   <strong>Diagnóstico:</strong> Esto indica un <strong>fallo por deriva analógica, saturación del ADC (conversor analógico-digital) o un cortocircuito parcial</strong> en el hardware del higrómetro, requiriendo reemplazo o recalibración urgente del nodo de humedad. Los sensores de temperatura y radiación operan dentro de parámetros normales.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
