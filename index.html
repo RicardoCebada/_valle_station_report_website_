@@ -14,34 +14,41 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-10 04:45:36
+<p><strong>Última actualización:</strong> 2026-12-10 23:58:13
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el conjunto de datos proporcionado (que abarca los registros térmicos, barométricos y radiométricos). A continuación, presento el análisis estructurado:</p>
 <h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>9 de diciembre de 2026</strong>. Se registró la temperatura máxima absoluta del periodo analizado, alcanzando los <strong>27.19 °C</strong> en el <em>sensor 1</em> a las 19:00 UTC (con un promedio general sostenido por encima de los 26 °C durante varias horas nocturnas/vespertinas).</li>
-<li><strong>Día más frío:</strong> <strong>4 de diciembre de 2026</strong> (al inicio del registro). El sistema registró los valores mínimos de temperatura, descendiendo hasta los <strong>9.21 °C</strong> en el <em>sensor 3</em> a las 12:00 UTC.</li>
+<li><strong>Día más caluroso:</strong> <strong>9 de diciembre de 2026</strong><ul>
+<li><em>Temperatura máxima registrada:</em> ~<strong>27.19 °C</strong> (Sensor 1, a las 19:00 UTC).</li>
 </ul>
-<hr />
-<h3>2. Horas de mayor radiación</h3>
-<p>Los niveles máximos de radiación coinciden consistentemente entre las <strong>17:00 UTC y las 19:00 UTC</strong> de cada día, con un pico máximo sostenido alrededor de las <strong>18:00 UTC</strong>. 
-*   <strong>Radiación Infrarroja (IR):</strong> Picos máximos de hasta <strong>~5,996.5 W/m²</strong> (registrados el 6 de diciembre a las 18:00 UTC).
-*   <strong>Radiación Visible (Vis):</strong> Picos máximos de hasta <strong>~698.2 W/m²</strong>.
-*   <strong>Radiación Ultravioleta (UV):</strong> Picos máximos que alcanzan los <strong>~2.36 UV Index</strong>.</p>
-<hr />
-<h3>3. Falla en sensores</h3>
-<p>Se han detectado anomalías críticas y lecturas fuera de rango que evidencian fallas en el hardware:</p>
-<ul>
-<li><strong>Falla en el sensor de Humedad (Lecturas Erróneas / Negativas):</strong> 
-    El canal de humedad presenta fallas intermitentes graves, arrojando valores físicamente imposibles (números negativos extremos) durante los días 5 y 6 de diciembre. Ejemplos críticos:<ul>
-<li><code>2026-12-05T10:00:00Z</code>: <code>-999.9%</code></li>
-<li><code>2026-12-06T09:00:00Z</code>: <code>-999.9%</code></li>
-<li><code>2026-12-05T08:00:00Z</code>: <code>-523.41%</code></li>
-<li><em>Diagnóstico:</em> Esto indica un error de lectura por desbordamiento de búfer, fallo en el conversor ADC, o pérdida temporal de calibración en el sensor higrométrico. Se recomienda revisión física o reemplazo del módulo de humedad.</li>
+</li>
+<li><strong>Día más frío:</strong> <strong>6 de diciembre de 2026</strong><ul>
+<li><em>Temperatura mínima registrada:</em> ~<strong>8.77 °C</strong> (Sensor 3, a las 12:00 UTC).</li>
 </ul>
 </li>
 </ul>
+<hr />
+<h3>2. Horas de mayor radiación</h3>
+<p>Los picos máximos de radiación se registran consistentemente en la franja vespertina:
+*   <strong>Horario pico:</strong> Entre las <strong>17:00 y las 19:00 UTC</strong> (con un máximo absoluto centrado a las <strong>18:00 UTC</strong>).
+*   <em>Valores pico promedio:</em>
+    *   <strong>Radiación Vis:</strong> ~698 W/m²
+    *   <strong>Radiación IR:</strong> ~5,996 W/m²
+    *   <strong>Radiación UV:</strong> ~2.36 Índices UV</p>
+<hr />
+<h3>3. Fallas en sensores</h3>
+<p>Se detectaron anomalías críticas de hardware (valores fuera de rango físico):</p>
+<ol>
+<li><strong>Sensor de Humedad (Falla Crítica / Saturación negativa):</strong><ul>
+<li>Muestra lecturas erróneas imposibles de <strong>-999.9%</strong> y otros valores negativos extremos (ej. -523%, -340%) durante las mañanas (del 5 al 7 de diciembre). Esto indica un cortocircuito, pérdida de calibración o fallo en el ADC del módulo de humedad.</li>
+</ul>
+</li>
+<li><strong>Sensores de Temperatura (Discrepancia interna):</strong><ul>
+<li>Existe un gradiente térmico constante donde <code>temp_sensor1 &gt; temp_sensor2 &gt; temp_sensor3</code> con diferencias de hasta 2 °C en el mismo instante temporal. Aunque puede deberse a la ubicación física, el sensor 3 presenta una caída excesiva que podría sugerir un mal acoplamiento térmico.</li>
+</ul>
+</li>
+</ol>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
