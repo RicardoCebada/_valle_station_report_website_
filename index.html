@@ -14,25 +14,25 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-12 00:23:44
+<p><strong>Última actualización:</strong> 2026-12-12 06:49:33
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el conjunto de datos correspondiente al periodo analizado. A continuación, presento los resultados clave:</p>
+<p>Como analista de hardware IoT, he procesado el bloque temporal del registro correspondiente a diciembre de 2026. A continuación, presento el reporte estructurado:</p>
 <h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>9 de diciembre de 2026</strong>. Se registró la temperatura máxima global del periodo en el sensor principal (<code>temp_sensor1</code>) alcanzando los <strong>27.19 °C</strong> a las 19:00 UTC.</li>
-<li><strong>Día más frío:</strong> <strong>6 de diciembre de 2026</strong>. Se registró la temperatura mínima global del periodo en el sensor secundario (<code>temp_sensor3</code>) descendiendo hasta los <strong>8.67 °C</strong> a las 13:00 UTC.</li>
+<li><strong>Día más caluroso:</strong> <strong>9 de diciembre de 2026</strong>. Se registró la temperatura máxima absoluta del periodo en el sensor principal (<em>temp_sensor1</em>) alcanzando los <strong>27.19 °C</strong> a las 19:00 UTC.</li>
+<li><strong>Día más frío:</strong> <strong>7 de diciembre de 2026</strong> (y con registros similares el día 6 y 8). La temperatura descendió hasta un mínimo de <strong>9.65 °C</strong> en el sensor 3 a las 11:00 UTC.</li>
 </ul>
-<hr />
 <h3>2. Horas de mayor radiación</h3>
-<p>Los picos máximos de radiación (visible, infrarroja y ultravioleta) ocurren de forma consistente en la franja horaria vespertina debido a la incidencia solar máxima en la ubicación del nodo IoT:
-*   <strong>Radiación IR:</strong> Pico máximo entre las <strong>18:00 y las 19:00 UTC</strong> (superando los <code>5996 W/m²</code> de promedio en infrarrojo).
-*   <strong>Radiación Vis y UV:</strong> Pico máximo sostenido entre las <strong>18:00 y las 19:00 UTC</strong> (con registros de hasta <code>695.5 W/m²</code> en luz visible y <code>2.35 W/m²</code> en UV).</p>
-<hr />
-<h3>3. Falla en sensores (Anomalías detectadas)</h3>
-<p>Durante la auditoría de integridad de los datos, se detectaron fallas críticas de lectura en el subsistema de humedad:
-*   <strong>Lecturas negativas anómalas (Fuera de rango):</strong> Se identificaron valores físicamente imposibles para la humedad relativa, con picos de error fijos en <strong><code>-999.9</code></strong> (ej. <em>2026-12-06 de 08:00 a 10:00</em>), así como caídas abruptas a rangos negativos entre -182 y -853. Esto indica una <strong>falla en el circuito de acondicionamiento de señal (ADC) o pérdida temporal de comunicación con el sensor higrómetro</strong> (posiblemente un DHT22 o SHTx descalibrado o con corto en el bus).
-*   <strong>Estabilidad térmica:</strong> Los sensores de temperatura (<code>temp_sensor1</code>, <code>temp_sensor2</code>, <code>temp_sensor3</code>) muestran una correlación lineal lógica y sin saltos abruptos, operando dentro de parámetros normales.</p>
+<p>Los niveles máximos de energía solar se concentran consistentemente en la franja meridional del día, con el pico exacto entre las <strong>17:00 UTC y las 19:00 UTC</strong> (coincidiendo con las horas de mayor insolación directa en la ubicación del nodo). 
+*   <strong>Radiación Infrarroja (IR):</strong> Picos máximos de hasta <strong>5,996.53 W/m²</strong> (registrados a las 18:00 UTC).
+*   <strong>Radiación Visible (VIS):</strong> Picos de hasta <strong>695.55 W/m²</strong>.
+*   <strong>Radiación Ultravioleta (UV):</strong> Niveles máximos de <strong>2.35 UV Index</strong>.</p>
+<h3>3. Falla en sensores</h3>
+<p>Se detectó una <strong>anomalía crítica</strong> en el subsistema de medición ambiental a partir del <strong>12 de diciembre de 2026 a las 03:00 UTC</strong>:
+*   <strong>Sensor afectado:</strong> Sensor de Humedad Relativa.
+*   <strong>Diagnóstico:</strong> El sensor comenzó a arrojar valores negativos anómalos imposibles físicamente (cayendo drásticamente desde ~95% hasta <strong>-590.17%</strong> a las 05:00 UTC). 
+*   <strong>Causa probable:</strong> Corrupción en el bus de datos I2C/SPI del módulo combinado (temperatura/humedad), fallo en la etapa de conversión analógica-digital (ADC) o degradación del dieléctrico del elemento sensor capacitive debido a condensación extrema. Se recomienda el reemplazo físico del módulo.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
