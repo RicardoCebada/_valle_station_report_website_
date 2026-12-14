@@ -14,23 +14,26 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-13 22:45:13
+<p><strong>Última actualización:</strong> 2026-12-14 04:42:06
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el registro temporal proporcionado (del 8 al 13 de diciembre de 2026). A continuación, presento el reporte estructurado:</p>
-<h3>1. Día más caluroso y más frío</h3>
+<p>Como analista de hardware IoT procesando este lote de registros telemétricos, aquí tienes el informe estructurado:</p>
+<h3>1. Día Más Caluroso y Día Más Frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>9 de diciembre de 2026</strong>. Se registró la temperatura máxima global del periodo en el <code>temp_sensor1</code> con <strong>27.19 °C</strong> (a las 19:00 UTC).</li>
-<li><strong>Día más frío:</strong> <strong>10 de diciembre de 2026</strong> (en términos de temperaturas mínimas matutinas) y <strong>12/13 de diciembre</strong> para los valles diurnos más bajos, destacando el <strong>8 de diciembre</strong> con la temperatura más baja registrada en los sensores secundarios (mínima de <strong>9.02 °C</strong> en el <code>temp_sensor3</code> a las 12:00 UTC).</li>
+<li><strong>Día Más Caluroso:</strong> <strong>9 de diciembre de 2026</strong> (Registró las temperaturas pico más altas, alcanzando los <code>27.19 °C</code> en el sensor principal a las 19:00 UTC).</li>
+<li><strong>Día Más Frío:</strong> <strong>8 de diciembre de 2026</strong> (Al inicio de la serie, el sensor registró los valores mínimos absolutos de temperatura descendiendo hasta los <code>9.16 °C</code>).</li>
 </ul>
-<h3>2. Horas de mayor radiación</h3>
-<p>Los picos máximos de radiación (Visible, Infrarroja y UV) ocurren de forma consistente durante la tarde, coincidiendo con el cenital solar de la zona:
-*   <strong>Radiación IR (Infrarroja):</strong> Alcanza su punto máximo entre las <strong>18:00 y 19:00 UTC</strong>, superando los <strong>5,850 W/m²</strong>.
-*   <strong>Radiación Visible y UV:</strong> Sus valores máximos se concentran en la franja horaria de <strong>17:00 a 19:00 UTC</strong>, registrando picos de hasta <strong>~693 W/m²</strong> en luz visible y <strong>~2.32</strong> en índice UV.</p>
-<h3>3. Falla en sensores</h3>
-<p>Se detectó una <strong>anomalía crítica en el sensor de humedad</strong> a partir del día 12 de diciembre:
-*   <strong>Valores negativos imposibles:</strong> Desde el <code>2026-12-12T03:00:00Z</code>, el sensor de humedad comenzó a reportar lecturas erróneas con números negativos profundos (ej. <code>-329.58%</code>, <code>-590.17%</code>) hasta llegar al límite de saturación de fallo de hardware de <strong><code>-999.90%</code></strong> durante gran parte del 13 de diciembre. 
-*   <em>Diagnóstico:</em> Posible desconexión parcial, daño por humedad en el circuito integrado del sensor o fallo en el conversor ADC (Analógico a Digital) del nodo IoT. Los sensores de temperatura (<code>temp_sensor 1, 2 y 3</code>) operan dentro de parámetros normales.</p>
+<h3>2. Horas de Mayor Radiación</h3>
+<p>Los picos máximos de radiación (Visible, Infrarroja y UV) ocurren de manera consistente en la franja central del día solar:
+* <strong>Horario pico:</strong> Entre las <strong>17:00 UTC y las 19:00 UTC</strong> (con un máximo absoluto centrado a las <strong>18:00 UTC</strong>).
+* <em>Valores máximos registrados a las 18:00 UTC:</em>
+  * Radiación IR: hasta <code>5,856.95</code> unidades.
+  * Radiación VIS: hasta <code>692.98</code> unidades.
+  * Radiación UV: hasta <code>2.32</code> unidades.</p>
+<h3>3. Falla en Sensores</h3>
+<p>Se detectaron anomalías críticas e intermitencias en la telemetría que apuntan a fallas de hardware:
+* <strong>Sensor de Humedad (Falla Crítica):</strong> A partir del <strong>12 de diciembre a las 03:00 UTC</strong>, el sensor de humedad comienza a arrojar valores negativos anómalos (<code>-329.58</code>, <code>-590.17</code>) llegando a saturarse en un piso estático de <code>-999.9</code> durante todo el 13 de diciembre. Esto indica un <strong>cortocircuito, pérdida de calibración o daño por condensación/infiltración de agua</strong> en el módulo higrométrico.
+* <strong>Sensores de Temperatura (Comportamiento Nominal):</strong> Los sensores térmicos (<code>temp_sensor1</code>, <code>temp_sensor2</code>, <code>temp_sensor3</code>) muestran lecturas coherentes entre sí con un gradiente lógico, descartando fallas en este arreglo (aunque con una ligera deriva esperada entre componentes).</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
