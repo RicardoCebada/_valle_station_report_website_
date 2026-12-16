@@ -14,25 +14,22 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-16 06:49:59
+<p><strong>Última actualización:</strong> 2026-12-16 17:53:39
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Aquí tienes el reporte de análisis de los datos IoT:</p>
+<p>Como analista de hardware IoT procesando el lote de datos proporcionado (correspondiente al periodo de pruebas de diciembre de 2026), aquí tienes el informe técnico resumido:</p>
 <h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>12 de diciembre de 2026</strong> (Registró la temperatura máxima absoluta de los sensores con <strong>25.79 °C</strong> a las 19:00 UTC, además de mantener consistentemente las temperaturas más altas del periodo).</li>
-<li><strong>Día más frío:</strong> <strong>15 de diciembre de 2026</strong> (Registró la temperatura mínima del periodo con <strong>8.66 °C</strong> en el sensor 3 a las 12:00 UTC).</li>
+<li><strong>Día más caluroso:</strong> <strong>12 de diciembre de 2026</strong> (Temperatura máxima registrada de <strong>25.79 °C</strong> en el sensor 1 a las 19:00 UTC).</li>
+<li><strong>Día más frío:</strong> <strong>15 de diciembre de 2026</strong> (Temperatura mínima registrada de <strong>8.66 °C</strong> en el sensor 3 a las 12:00 UTC).</li>
 </ul>
-<hr />
 <h3>2. Horas de mayor radiación</h3>
-<p>Los picos máximos de radiación ocurren consistentemente en la franja horaria del mediodía solar y primeras horas de la tarde:
-*   <strong>Radiación IR y Visible:</strong> El pico máximo se registra entre las <strong>18:00 UTC y las 19:00 UTC</strong> (llegando hasta 5,709.65 en IR y 686.26 en Visible).
-*   <strong>Radiación UV:</strong> El pico máximo ocurre exactamente a las <strong>18:00 UTC</strong> (alcanzando los 2.28 UV).</p>
-<hr />
-<h3>3. Falla en sensores</h3>
-<p>Se detectaron anomalías críticas que apuntan a <strong>fallas de hardware</strong> en los siguientes componentes:
-*   <strong>Sensor de Humedad (Falla intermitente / Lecturas erróneas):</strong> El sensor presenta valores negativos físicamente imposibles para la humedad relativa (como <code>-999.9</code>, <code>-590.17</code> y <code>-329.58</code>) durante varios registros (específicamente visibles los días 12, 13 y 14 de diciembre). Esto indica un cortocircuito, descalibración del ADC o pérdida de comunicación con la sonda de humedad.
-*   <strong>Sensores de Temperatura (Consistencia operativa):</strong> Los sensores <code>temp_sensor1</code>, <code>temp_sensor2</code> y <code>temp_sensor3</code> operan correctamente y muestran una correlación lógica entre ellos (gradiente térmico coherente), aunque el <code>sensor3</code> siempre reporta ~1°C por debajo de los otros debido a su ubicación física. No se aprecian fallas de desconexión total en temperatura.</p>
+<p>Los picos máximos de radiación (Visible, Infrarroja y UV) ocurren de manera consistente en la franja horaria de la tarde, específicamente entre las <strong>17:00 UTC y las 19:00 UTC</strong>. 
+*   <em>Pico máximo global:</em> Registrado el <strong>12 de diciembre a las 18:00 UTC</strong> con valores cercanos a $686\text{ W/m}^2$ (Vis), $5,709\text{ W/m}^2$ (IR) y $2.28\text{ W/m}^2$ (UV).</p>
+<h3>3. Falla en sensores (Anomalías detectadas)</h3>
+<p>Se han detectado fallas críticas y lecturas fuera de rango (outliers) en el subsistema de sensórica:
+*   <strong>Sensor de Humedad (Falla intermitente / Degradación):</strong> Presenta fallas graves en múltiples registros, arrojando valores negativos imposibles para la humedad relativa (ej. lecturas de <strong>$-329\%$ a $-999.9\%$</strong>). Esto indica un cortocircuito en el ADC, un desbordamiento de búfer o una falla en la calibración del firmware del sensor higrómetro, especialmente notable entre el 12 y el 14 de diciembre.
+*   <strong>Sensores de Temperatura (Consistencia OK):</strong> Los sensores 1, 2 y 3 muestran una correlación térmica lógica y estable (el sensor 1 consistentemente más alto por exposición y el 3 más bajo), descartando fallas térmicas mayores, aunque se recomienda revisión física del nodo debido al error en el canal de humedad que comparte el bus.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
