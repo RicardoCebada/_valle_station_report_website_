@@ -14,27 +14,23 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-17 07:51:42
+<p><strong>Última actualización:</strong> 2026-12-17 14:10:42
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Aquí tienes el análisis de los datos recolectados por los sensores IoT:</p>
+<p>Como analista de hardware IoT, he procesado el conjunto de datos proporcionado y aquí tienes los resultados clave:</p>
 <h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>12 de diciembre de 2026</strong> (Registró la temperatura máxima absoluta del periodo con <strong>25.79 °C</strong> en el sensor 1 a las 19:00 UTC, con un promedio general alto durante sus horas pico).</li>
-<li><strong>Día más frío:</strong> <strong>15 de diciembre de 2026</strong> (Registró la temperatura mínima absoluta de todo el conjunto de datos, descendiendo hasta los <strong>8.66 °C</strong> en el sensor 3 a las 12:00 UTC).</li>
+<li><strong>Día más caluroso:</strong> <strong>12 de diciembre de 2026</strong> (Registró la temperatura máxima general del periodo con <strong>25.79 °C</strong> en el sensor 1 a las 19:00:00Z).</li>
+<li><strong>Día más frío:</strong> <strong>15 de diciembre de 2026</strong> (Registró la temperatura mínima general del periodo descendiendo hasta los <strong>8.66 °C</strong> en el sensor 3 a las 12:00:00Z).</li>
 </ul>
-<hr />
 <h3>2. Horas de mayor radiación</h3>
-<p>La radiación solar (tanto visible, infrarroja como UV) sigue un comportamiento diurno estándar, alcanzando sus picos máximos <strong>entre las 17:00 UTC y las 19:00 UTC</strong> (coincidiendo con las horas de mayor cénit solar para la ubicación geográfica de los sensores). 
-* <em>Ejemplo pico máximo (12 de diciembre a las 18:00 UTC):</em>
-  * <strong>Radiación IR:</strong> ~5,709 W/m²
-  * <strong>Radiación Visible:</strong> ~686 W/m²
-  * <strong>Radiación UV:</strong> ~2.28</p>
-<hr />
-<h3>3. Falla en sensores</h3>
-<p>Se detectaron anomalías críticas y lecturas erróneas (corrupción de datos/fallas de hardware) principalmente en el <strong>sensor de humedad</strong>:
-* <strong>Lecturas fuera de rango (Outliers):</strong> El sensor de humedad reporta frecuentemente valores negativos físicamente imposibles, tales como <code>-329.58</code>, <code>-590.17</code>, y el código de error estándar del firmware <code>-999.9</code> (observado de forma repetida entre el 12 y el 14 de diciembre).
-* <strong>Diagnóstico:</strong> El circuito de lectura de humedad relativa o su calibración ADC está presentando fallas intermitentes o pérdida de comunicación, requiriendo reemplazo o reinicio del módulo higrométrico. Los sensores de temperatura (<code>temp_sensor 1, 2 y 3</code>) muestran consistencia lógica entre ellos.</p>
+<p>Los picos máximos de radiación (Visible, Infrarroja y UV) ocurren de manera consistente en la franja vespertina:
+*   <strong>Radiación Visible e IR:</strong> El pico máximo se registra entre las <strong>18:00:00Z y las 19:00:00Z</strong> (con valores que superan los 686 W/m² en luz visible y hasta 5,700 W/m² en IR).
+*   <strong>Radiación UV:</strong> El índice UV máximo se alcanza exactamente a las <strong>18:00:00Z</strong> (alcanzando picos de hasta <strong>2.28</strong>).</p>
+<h3>3. Fallas detectadas en sensores</h3>
+<p>Se identificaron anomalías críticas consistentes con fallas de hardware (lecturas fuera de rango o errores de calibración/comunicación):
+*   <strong>Sensor de Humedad:</strong> Presenta fallas graves y recurrentes, arrojando valores negativos imposibles para la física ambiental (ej. lecturas de <strong><code>-329.58</code></strong>, <strong><code>-590.17</code></strong>, e incluso el código de error estándar de sensor desconectado <strong><code>-999.90</code></strong> entre los días 12 y 14 de diciembre).
+*   <strong>Discrepancia térmica:</strong> El <code>temp_sensor3</code> mantiene un desfase térmico constante y lineal de aproximadamente <strong>-1.5 °C a -2.0 °C</strong> por debajo del <code>temp_sensor1</code> en todas las mediciones, lo que podría indicar una degradación en la soldadura del termistor o un error en la compensación de la resistencia analógica.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
