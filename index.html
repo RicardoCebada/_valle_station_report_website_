@@ -14,23 +14,24 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-17 23:13:42
+<p><strong>Última actualización:</strong> 2026-12-18 07:26:23
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el bloque temporal del registro. Aquí tienes el reporte basado en los datos proporcionados:</p>
+<p>Como analista de hardware IoT, he procesado el lote de datos proporcionado. A continuación, presento el diagnóstico técnico basado en las lecturas de los sensores:</p>
 <h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>17 de diciembre de 2026</strong>. Se registró la temperatura máxima absoluta en el sensor 1 con <strong>26.56 °C</strong> (a las 19:00 UTC).</li>
-<li><strong>Día más frío:</strong> <strong>15 de diciembre de 2026</strong>. Se registró la temperatura mínima absoluta en el sensor 3 con <strong>8.36 °C</strong> (a las 13:00 UTC).</li>
+<li><strong>Día más caluroso:</strong> <strong>17 de diciembre de 2026</strong>. Se registró la temperatura máxima global del periodo a las <code>19:00:00Z</code> con un pico en el <code>temp_sensor1</code> de <strong>26.56 °C</strong> (y máximas sostenidas en todo el día por encima de los 26 °C).</li>
+<li><strong>Día más frío:</strong> <strong>15 de diciembre de 2026</strong>. Se registró la temperatura mínima global del periodo a las <code>12:00:00Z</code> con un valor en el <code>temp_sensor3</code> de <strong>8.66 °C</strong> (y mínimas generales rondando los 9 °C).</li>
 </ul>
 <h3>2. Horas de mayor radiación</h3>
-<p>Los picos máximos de radiación (Visible, Infrarroja y UV) ocurren consistentemente en la franja vespertina:
-* <strong>Hora pico:</strong> Entre las <strong>18:00 y las 19:00 UTC</strong>.
-* <em>Valores máximos alcanzados:</em> ~686 W/m² (Visible), ~5,709 W/m² (Infrarrojo) y ~2.28 W/m² (UV).</p>
-<h3>3. Falla en sensores</h3>
-<p>Se detectaron anomalías críticas de hardware (posible fallo de lectura, saturación o pérdida de calibración):
-* <strong>Sensor de Humedad:</strong> Presenta múltiples fallas críticas arrojando valores negativos imposibles y códigos de error estándar de telemetría (como <code>-999.9</code> y picos erráticos de hasta <code>-926.5</code> o <code>-888.0</code>). 
-* <strong>Sensores de Temperatura (1, 2 y 3):</strong> Funcionan de manera óptima y coherente entre sí (manteniendo una gradiente lógica donde el sensor 1 &gt; sensor 2 &gt; sensor 3), sin mostrar congelamiento de datos.</p>
+<p>Los picos máximos de radiación ocurren consistentemente en la franja horaria del mediodía solar hacia la tarde, específicamente <strong>entre las 17:00:00Z y las 19:00:00Z</strong>. 
+*   <em>Radiación Visible (vis):</em> Picos máximos de hasta ~<strong>686 W/m²</strong>.
+*   <em>Radiación Infrarroja (ir):</em> Picos máximos de hasta ~<strong>5,709 W/m²</strong>.
+*   <em>Radiación Ultravioleta (uv):</em> Picos máximos de hasta ~<strong>2.28</strong>.</p>
+<h3>3. Falla en sensores (Anomalías detectadas)</h3>
+<p>Se han identificado fallas críticas e intermitencias en los registros de humedad y temperatura:
+*   <strong>Falla crítica en el Sensor de Humedad:</strong> Se observan valores negativos imposibles y anómalos (ej. <code>-194.46%</code>, <code>-725.75%</code>, y saturaciones de error fijas en <code>-999.9%</code> visibles de forma reiterada los días 13 y 14 de diciembre). Esto indica un <strong>colapso en el circuito analógico/digital del higrómetro</strong> o errores de lectura en el bus de comunicación (posible desbordamiento de búfer o lectura de pin flotante).
+*   <strong>Desviación térmica (Deriva de calibración):</strong> El <code>temp_sensor1</code> reporta consistentemente temperaturas más altas que el <code>temp_sensor2</code> y <code>temp_sensor3</code> en un rango de <strong>1.0 °C a 1.6 °C</strong> bajo las mismas condiciones ambientales, lo que sugiere un error de offset o degradación física en el termistor del sensor 1.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
