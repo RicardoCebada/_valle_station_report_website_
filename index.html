@@ -14,24 +14,26 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-18 07:26:23
+<p><strong>Última actualización:</strong> 2026-12-18 13:45:25
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el lote de datos proporcionado. A continuación, presento el diagnóstico técnico basado en las lecturas de los sensores:</p>
+<p>Como analista de hardware IoT procesando el lote de datos proporcionado, aquí tienes el informe técnico resumido:</p>
 <h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>17 de diciembre de 2026</strong>. Se registró la temperatura máxima global del periodo a las <code>19:00:00Z</code> con un pico en el <code>temp_sensor1</code> de <strong>26.56 °C</strong> (y máximas sostenidas en todo el día por encima de los 26 °C).</li>
-<li><strong>Día más frío:</strong> <strong>15 de diciembre de 2026</strong>. Se registró la temperatura mínima global del periodo a las <code>12:00:00Z</code> con un valor en el <code>temp_sensor3</code> de <strong>8.66 °C</strong> (y mínimas generales rondando los 9 °C).</li>
+<li><strong>Día más caluroso:</strong> <strong>17 de diciembre de 2026</strong>. Se registró la temperatura máxima global del periodo a las 19:00 UTC con <strong>26.56 °C</strong> en el <code>temp_sensor1</code>.</li>
+<li><strong>Día más frío:</strong> <strong>15 de diciembre de 2026</strong>. Se registró la temperatura mínima global a las 12:00 UTC con <strong>9.97 °C</strong> en el <code>temp_sensor1</code> (llegando a descender hasta los <strong>8.36 °C</strong> en el <code>temp_sensor3</code>).</li>
 </ul>
+<hr />
 <h3>2. Horas de mayor radiación</h3>
-<p>Los picos máximos de radiación ocurren consistentemente en la franja horaria del mediodía solar hacia la tarde, específicamente <strong>entre las 17:00:00Z y las 19:00:00Z</strong>. 
-*   <em>Radiación Visible (vis):</em> Picos máximos de hasta ~<strong>686 W/m²</strong>.
-*   <em>Radiación Infrarroja (ir):</em> Picos máximos de hasta ~<strong>5,709 W/m²</strong>.
-*   <em>Radiación Ultravioleta (uv):</em> Picos máximos de hasta ~<strong>2.28</strong>.</p>
-<h3>3. Falla en sensores (Anomalías detectadas)</h3>
-<p>Se han identificado fallas críticas e intermitencias en los registros de humedad y temperatura:
-*   <strong>Falla crítica en el Sensor de Humedad:</strong> Se observan valores negativos imposibles y anómalos (ej. <code>-194.46%</code>, <code>-725.75%</code>, y saturaciones de error fijas en <code>-999.9%</code> visibles de forma reiterada los días 13 y 14 de diciembre). Esto indica un <strong>colapso en el circuito analógico/digital del higrómetro</strong> o errores de lectura en el bus de comunicación (posible desbordamiento de búfer o lectura de pin flotante).
-*   <strong>Desviación térmica (Deriva de calibración):</strong> El <code>temp_sensor1</code> reporta consistentemente temperaturas más altas que el <code>temp_sensor2</code> y <code>temp_sensor3</code> en un rango de <strong>1.0 °C a 1.6 °C</strong> bajo las mismas condiciones ambientales, lo que sugiere un error de offset o degradación física en el termistor del sensor 1.</p>
+<p>Los picos máximos de radiación (Visible, Infrarroja y UV) ocurren de manera consistente en la franja horaria central de la tarde, específicamente <strong>entre las 17:00 y las 19:00 UTC</strong>. 
+* <em>Ejemplo máximo (17 de diciembre a las 18:00 UTC):</em>
+  * <strong>Radiación IR:</strong> 5684.63 W/m²
+  * <strong>Radiación Vis:</strong> 680.68 W/m²
+  * <strong>Radiación UV:</strong> 2.27</p>
+<hr />
+<h3>3. Falla en sensores</h3>
+<p>Se detectaron anomalías críticas y fallas intermitentes en el <strong>sensor de humedad</strong>:
+* <strong>Lecturas fuera de rango físico:</strong> El sensor reporta valores negativos absurdos (como <code>-194.46</code>, <code>-725.75</code> y hasta <code>-999.90</code>), lo que indica un <strong>colapso en el conversor analógico-digital (ADC)</strong>, pérdida de calibración o saturación por condensación/rocío extremo durante las madrugadas y mañanas.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
