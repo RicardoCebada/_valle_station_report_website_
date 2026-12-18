@@ -14,26 +14,43 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-18 13:45:25
+<p><strong>Última actualización:</strong> 2026-12-18 18:29:28
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT procesando el lote de datos proporcionado, aquí tienes el informe técnico resumido:</p>
-<h3>1. Día más caluroso y más frío</h3>
+<p>Como analista de hardware IoT, he procesado el set de datos correspondiente al periodo de monitoreo ambiental. A continuación, presento el reporte detallado:</p>
+<h3>1. Día Más Caluroso y Más Frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>17 de diciembre de 2026</strong>. Se registró la temperatura máxima global del periodo a las 19:00 UTC con <strong>26.56 °C</strong> en el <code>temp_sensor1</code>.</li>
-<li><strong>Día más frío:</strong> <strong>15 de diciembre de 2026</strong>. Se registró la temperatura mínima global a las 12:00 UTC con <strong>9.97 °C</strong> en el <code>temp_sensor1</code> (llegando a descender hasta los <strong>8.36 °C</strong> en el <code>temp_sensor3</code>).</li>
+<li><strong>Día más caluroso:</strong> <strong>17 de diciembre de 2026</strong><ul>
+<li><em>Métrica:</em> Se registró la temperatura máxima absoluta del periodo de forma sostenida durante la tarde, alcanzando un pico de <strong>26.56 °C</strong> en el <code>temp_sensor1</code> a las 19:00 UTC (y máximas superiores a 26 °C entre las 18:00 y 20:00 UTC).</li>
+</ul>
+</li>
+<li><strong>Día más frío:</strong> <strong>15 de diciembre de 2026</strong><ul>
+<li><em>Métrica:</em> Se registraron las temperaturas mínimas más bajas del periodo, descendiendo hasta los <strong>8.36 °C</strong> (<code>temp_sensor3</code>) y <strong>9.64 °C</strong> (<code>temp_sensor1</code>) durante las horas matutinas (13:00 UTC).</li>
+</ul>
+</li>
 </ul>
 <hr />
-<h3>2. Horas de mayor radiación</h3>
-<p>Los picos máximos de radiación (Visible, Infrarroja y UV) ocurren de manera consistente en la franja horaria central de la tarde, específicamente <strong>entre las 17:00 y las 19:00 UTC</strong>. 
-* <em>Ejemplo máximo (17 de diciembre a las 18:00 UTC):</em>
-  * <strong>Radiación IR:</strong> 5684.63 W/m²
-  * <strong>Radiación Vis:</strong> 680.68 W/m²
-  * <strong>Radiación UV:</strong> 2.27</p>
+<h3>2. Horas de Mayor Radiación</h3>
+<p>Los niveles máximos de radiación (visible, infrarroja y UV) ocurren de manera consistente en la franja horaria del mediodía solar/tarde:
+*   <strong>Ventana de mayor radiación:</strong> Entre las <strong>17:00 UTC y las 19:00 UTC</strong> diariamente.
+*   <strong>Pico máximo registrado:</strong> El <strong>17 de diciembre a las 18:00 UTC</strong>, con los siguientes valores máximos:
+    *   <em>Radiación Infrarroja (IR):</em> <strong>5684.63 W/m²</strong>
+    *   <em>Radiación Visible (vis):</em> <strong>680.68 W/m²</strong>
+    *   <em>Radiación Ultravioleta (UV):</em> <strong>2.27</strong></p>
 <hr />
-<h3>3. Falla en sensores</h3>
-<p>Se detectaron anomalías críticas y fallas intermitentes en el <strong>sensor de humedad</strong>:
-* <strong>Lecturas fuera de rango físico:</strong> El sensor reporta valores negativos absurdos (como <code>-194.46</code>, <code>-725.75</code> y hasta <code>-999.90</code>), lo que indica un <strong>colapso en el conversor analógico-digital (ADC)</strong>, pérdida de calibración o saturación por condensación/rocío extremo durante las madrugadas y mañanas.</p>
+<h3>3. Falla en Sensores</h3>
+<p>Se detectaron anomalías críticas y comportamientos erráticos que evidencian fallas de hardware en los dispositivos de medición:</p>
+<ul>
+<li><strong>Falla Crítica en Sensor de Humedad (Lecturas Negativas e Irreales):</strong><ul>
+<li>El sensor de humedad presenta fallas intermitentes severas, arrojando valores negativos imposibles para la física ambiental (por ejemplo: <code>-194.46%</code>, <code>-725.75%</code>) y llegando a estancarse en el valor de código de error <code>-999.9%</code> durante lapsos prolongados (como el 13 y 14 de diciembre). Esto indica un problema de descalibración, fallo en el ADC (conversor analógico-digital) o pérdida de comunicación en el bus del sensor de humedad.</li>
+</ul>
+</li>
+<li><strong>Estabilidad en Sensores de Temperatura y Radiación:</strong><ul>
+<li>Los sensores de temperatura (<code>temp_sensor1</code>, <code>2</code> y <code>3</code>) muestran una correlación lógica y sin saltos abruptos de voltaje, operando dentro de los parámetros normales.</li>
+<li>Los sensores ópticos (radiación) responden correctamente al ciclo solar sin lecturas atípicas fuera de rango.</li>
+</ul>
+</li>
+</ul>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
