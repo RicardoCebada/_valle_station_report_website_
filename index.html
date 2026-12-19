@@ -14,28 +14,22 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-19 07:07:38
+<p><strong>Última actualización:</strong> 2026-12-19 13:05:31
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT procesando el dataset de los últimos dos meses, aquí tienes el informe detallado:</p>
+<p>Como analista de hardware IoT procesando el dataset de telemetría, aquí tienes el reporte consolidado:</p>
 <h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>17 de diciembre de 2026</strong>. Se registró la temperatura máxima absoluta del periodo analizado, alcanzando los <strong>26.56 °C</strong> a las 19:00 UTC en el <em>sensor_1</em> (con picos sostenidos por encima de los 26 °C entre las 18:00 y las 21:00 UTC).</li>
-<li><strong>Día más frío:</strong> <strong>15 de diciembre de 2026</strong>. Las temperaturas descendieron notablemente, registrando el valor mínimo del periodo con <strong>8.36 °C</strong> (en el <em>sensor_3</em> a las 13:00 UTC) y una mínima general en el <em>sensor_1</em> de <strong>9.64 °C</strong>.</li>
+<li><strong>Día más caluroso:</strong> <strong>17 de diciembre de 2026</strong> (Registró la temperatura máxima del periodo con <strong>26.56 °C</strong> a las 19:00:00 UTC en el <em>sensor 1</em>).</li>
+<li><strong>Día más frío:</strong> <strong>15 de diciembre de 2026</strong> (Registró la temperatura mínima del periodo con <strong>9.26 °C</strong> a las 11:00:00 UTC en el <em>sensor 3</em>).</li>
 </ul>
 <h3>2. Horas de mayor radiación</h3>
-<p>Los picos máximos de radiación ocurren consistentemente en la franja horaria del mediodía solar/tarde (coincidiendo con los momentos de mayor insolación del día):
-*   <strong>Radiación Infrarroja (IR):</strong> El pico máximo se registra entre las <strong>18:00 y las 19:00 UTC</strong>, alcanzando valores extremos de hasta <strong>5,684.6 W/m²</strong>.
-*   <strong>Radiación Visible (VIS):</strong> Su punto más alto ocurre entre las <strong>18:00 y las 19:00 UTC</strong>, llegando hasta los <strong>680.6 W/m²</strong>.
-*   <strong>Radiación Ultravioleta (UV):</strong> Al igual que las anteriores, su ventana de mayor intensidad se concentra entre las <strong>18:00 y las 19:00 UTC</strong>, con un máximo de <strong>2.26 UV Index</strong>.</p>
+<p>Los picos máximos de radiación ocurren consistentemente en la franja vespertina entre las <strong>18:00:00 UTC y las 19:00:00 UTC</strong> (coincidiendo con las horas de mayor insolación solar directa del sistema). 
+* <em>Pico máximo registrado:</em> <strong>5,684.63</strong> de radiación IR, <strong>680.68</strong> VIS y <strong>2.27</strong> UV a las 18:00:00 UTC (17 de Dic).</p>
 <h3>3. Falla en sensores</h3>
-<p>Se detectaron anomalías críticas y lecturas fuera de rango (posibles fallas de hardware, corrupción de búfer o pérdida de calibración) en el <strong>sensor de humedad</strong>:
-*   <strong>Valores negativos anómalos:</strong> El sensor de humedad reporta repetidamente valores lógicamente imposibles (como <code>-13.8%</code>, <code>-107.7%</code>, <code>-194.7%</code>, <code>-583.4%</code>, e incluso códigos de error estándar de desbordamiento como <code>-888.0%</code> y <code>-999.9%</code>). 
-*   <strong>Ejemplos de registros afectados:</strong> 
-    *   <em>2026-12-14T09:00:00Z</em> (<code>humedad</code>: <code>-999.9</code>)
-    *   <em>2026-12-15T05:00:00Z</em> (<code>humedad</code>: <code>-69.73</code>)
-    *   <em>2026-12-18T11:00:00Z</em> (<code>humedad</code>: <code>-999.9</code>)
-*   <strong>Diagnóstico:</strong> El circuito de lectura de humedad o el ADC (Conversor Analógico-Digital) presenta fallas intermitentes o está enviando tramas de error por desconexión del pin de datos. Se recomienda revisión física y reemplazo del módulo higrométrico.</p>
+<p>Se detectaron anomalías críticas e intermitencias ("glitches") en los datos:
+* <strong>Sensor de Humedad:</strong> Presenta fallas graves de lectura, arrojando valores negativos imposibles y fuera de rango físico (ej. <code>-888.09</code>, <code>-999.90</code>, <code>-646.23</code>) durante varios bloques horarios (por ejemplo, el 14 de diciembre entre las 08:00 y las 14:00, y múltiples registros entre el 18 y 19 de diciembre). Esto indica un posible fallo en el circuito analógico, problemas de calibración o saturación en el ADC del sensor de humedad relativo.
+* <strong>Sensores de Temperatura (1, 2 y 3):</strong> Mantienen una correlación lógica y estable entre ellos (Sensor 1 &gt; Sensor 2 &gt; Sensor 3), operando dentro de parámetros normales sin saltos térmicos anómalos.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
