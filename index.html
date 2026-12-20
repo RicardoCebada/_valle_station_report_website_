@@ -14,24 +14,24 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-19 22:37:46
+<p><strong>Última actualización:</strong> 2026-12-20 07:15:22
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT procesando el flujo de datos del periodo (simulado en el set de datos provisto, correspondiente a diciembre de 2026), aquí tienes el informe técnico:</p>
+<p>Como analista de hardware IoT, aquí tienes el procesamiento de los datos correspondientes al período analizado:</p>
 <h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>17 de diciembre de 2026</strong>. Se registró la temperatura máxima absoluta del periodo en el <code>temp_sensor1</code> con <strong>26.56 °C</strong> (a las 19:00 UTC).</li>
-<li><strong>Día más frío:</strong> <strong>15 de diciembre de 2026</strong>. Se registró la temperatura mínima del periodo en el <code>temp_sensor3</code> descendiendo hasta los <strong>8.36 °C</strong> (a las 13:00 UTC).</li>
+<li><strong>Día más caluroso:</strong> <strong>17 de diciembre de 2026</strong> (Se registró la temperatura máxima global del periodo, alcanzando los <strong>26.56 °C</strong> en el sensor 1 a las 19:00 UTC).</li>
+<li><strong>Día más frío:</strong> <strong>15 de diciembre de 2026</strong> (Se registró la temperatura mínima global del periodo, descendiendo hasta los <strong>8.36 °C</strong> en el sensor 3 a las 13:00 UTC).</li>
 </ul>
 <h3>2. Horas de mayor radiación</h3>
-<p>Los picos máximos de radiación solar (tanto visible, infrarroja como UV) ocurren sistemáticamente en la franja vespertina:
-*   <strong>Radiación IR y UV máxima:</strong> Entre las <strong>18:00 y las 19:00 UTC</strong>, alcanzando picos cercanos a <strong>5,684.6 W/m²</strong> en radiación infrarroja y <strong>2.26 W/m²</strong> en radiación UV el día 17.
-*   <strong>Radiación Visible máxima:</strong> Se registra en el mismo bloque horario (<strong>18:00 a 19:00 UTC</strong>), con valores máximos que rondan los <strong>680 W/m²</strong>.</p>
-<h3>3. Falla en sensores</h3>
-<p>Se han detectado anomalías críticas y lecturas fuera de rango (outliers por fallas de hardware/firmware) en el sensor de humedad:
-*   <strong>Sensor afectado:</strong> <code>humedad</code> (Sensor de Humedad Relativa).
-*   <strong>Tipo de falla:</strong> El sensor arroja valores negativos extremos e ilógicos físicamente (como <code>-13.8%</code>, <code>-107.7%</code>, <code>-583.4%</code> y el código de error estándar de lectura nula/fallida <code>-999.9%</code>). 
-*   <strong>Diagnóstico:</strong> Estos saltos repentinos y negativos sugieren fallas intermitentes en el conversor analógico-digital (ADC), problemas de puesta a tierra (grounding) o corrupción en la trama de comunicación I2C/SPI del módulo de humedad, requiriendo calibración o reemplazo del componente.</p>
+<p>Los picos máximos de radiación solar (tanto visible, infrarroja como UV) ocurren consistentemente en la franja horaria de <strong>17:00 a 19:00 UTC</strong>, alcanzando su punto cumbre a las <strong>18:00 UTC</strong> con valores máximos de:
+*   <strong>Radiación IR:</strong> ~5,684.6 W/m²
+*   <strong>Radiación Vis:</strong> ~680.6 W/m²
+*   <strong>Radiación UV:</strong> ~2.27</p>
+<h3>3. Fallas en sensores detectadas</h3>
+<p>Se identificaron anomalías críticas asociadas a fallas de hardware, desconexiones o corrupción de datos (valores fuera de rango físico):
+*   <strong>Sensor de Humedad (Falla intermitente grave):</strong> Presenta valores negativos físicamente imposibles a lo largo del dataset, cayendo abruptamente a <code>-69.73</code>, <code>-13.81</code>, <code>-107.76</code>, y llegando a errores críticos de lectura estática de <strong><code>-999.9</code></strong> (registrados repetidamente los días 18 y 19 de diciembre). Esto indica un posible fallo en el ADC, un cortocircuito temporal o pérdida de comunicación I2C/SPI con el sensor higrómetro.
+*   <strong>Sensores de Temperatura (1, 2 y 3):</strong> Funcionamiento estable y coherente entre sí (con el gradiente térmico esperado $T_1 &gt; T_2 &gt; T_3$), sin registros de valores erróneos o congelamientos prolongados.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
