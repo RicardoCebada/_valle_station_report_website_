@@ -14,22 +14,24 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-20 22:55:46
+<p><strong>Última actualización:</strong> 2026-12-21 07:59:52
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el conjunto de datos de los sensores meteorológicos. A continuación, presento el informe con los hallazgos solicitados:</p>
+<p>Como analista de hardware IoT, he procesado el conjunto de datos proporcionado. A continuación, presento el resumen ejecutivo:</p>
 <h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>17 de diciembre de 2026</strong>. Se registró la temperatura máxima absoluta del periodo analizado, alcanzando los <strong>26.56 °C</strong> en <code>temp_sensor1</code> a las 19:00 UTC (y máximas sostenidas por encima de los 26 °C entre las 18:00 y 20:00 UTC).</li>
-<li><strong>Día más frío:</strong> <strong>15 de diciembre de 2026</strong>. Se registró la temperatura mínima absoluta del periodo, descendiendo hasta los <strong>8.36 °C</strong> en <code>temp_sensor3</code> a las 13:00 UTC (coincidiendo con las horas de menor radiación e insolación inicial).</li>
+<li><strong>Día más caluroso:</strong> <strong>17 de diciembre de 2026</strong>. Se registró la temperatura máxima global del periodo en <code>temp_sensor1</code> alcanzando los <strong>26.56 °C</strong> a las 19:00 UTC.</li>
+<li><strong>Día más frío:</strong> <strong>16 de diciembre de 2026</strong>. Se registró la temperatura mínima global del periodo en <code>temp_sensor3</code> descendiendo hasta los <strong>9.88 °C</strong> a las 10:00 UTC (con mínimos similares en el rango de los 9°C a 10°C durante las horas matutinas).</li>
 </ul>
 <h3>2. Horas de mayor radiación</h3>
-<p>Los picos máximos de radiación (Visible, Infrarroja y UV) ocurren de manera consistente en la franja horaria del mediodía solar y la tarde, específicamente <strong>entre las 17:00 UTC y las 19:00 UTC</strong>. 
-*   <em>Pico máximo registrado:</em> A las 18:00 UTC del 17 de diciembre, con valores que alcanzaron ~680.6 W/m² en radiación visible, ~5684.6 W/m² en infrarroja y ~2.27 W/m² en UV.</p>
+<p>La radiación alcanza su pico máximo consistente <strong>entre las 17:00 y las 19:00 UTC</strong> de cada día. 
+* <em>Radiación Visible (VIS):</em> Picos superiores a <strong>680 W/m²</strong> (registrados cerca de las 18:00 UTC del 17 de diciembre).
+* <em>Radiación Infrarroja (IR):</em> Picos máximos de hasta <strong>5,684 W/m²</strong>.
+* <em>Radiación UV:</em> Picos de hasta <strong>2.27</strong>.</p>
 <h3>3. Falla en sensores</h3>
-<p>Se detectaron anomalías críticas y fallas en los reportes de telemetría que sugieren errores de hardware o corrupción de datos:
-*   <strong>Falla en Sensor de Humedad (Saturación de negativos):</strong> El sensor de humedad presenta fallas críticas recurrentes (posiblemente desbordamiento de búfer o pérdida de calibración del ADC) arrojando valores físicamente imposibles. Se registran lecturas anómalas extremas como <code>-13.8%</code>, <code>-107.7%</code>, <code>-194.7%</code>, <code>-583.4%</code> y un límite de falla constante de <strong><code>-999.9%</code></strong> durante los días 18 y 20 de diciembre.
-*   <strong>Consistencia térmica:</strong> Los sensores de temperatura (<code>temp_sensor1</code>, <code>temp_sensor2</code>, <code>temp_sensor3</code>) mantienen una jerarquía lógica coherente (sensor 1 &gt; sensor 2 &gt; sensor 3), lo que indica que el arreglo térmico opera correctamente sin saltos erráticos.</p>
+<p>Se detectaron anomalías críticas de calibración y/o lecturas fuera de rango en la <strong>Humedad Relativa</strong>:
+* <strong>Lecturas negativas extremas y erróneas:</strong> El sensor de humedad presenta fallas intermitentes severas, arrojando valores físicamente imposibles como <code>-13.8%</code>, <code>-107.7%</code>, <code>-194.7%</code>, y desplomes masivos recurrentes de hasta <code>-999.9%</code> (especialmente notables en los registros del 18, 19, 20 y 21 de diciembre).
+* <strong>Diagnóstico de Hardware:</strong> Se recomienda la revisión física del transductor de humedad (posible saturación por condensación/rocío nocturno) o una falla en el conversor analógico-digital (ADC) del nodo IoT, ya que los sensores de temperatura (1, 2 y 3) y radiación operan con normalidad.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
