@@ -14,30 +14,25 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-23 19:44:15
+<p><strong>Última actualización:</strong> 2026-12-23 23:53:38
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT procesando este segmento temporal (diciembre de 2026), aquí tienes el diagnóstico basado en los datos proporcionados:</p>
-<h3>1. Día más caluroso y más frío</h3>
+<p>Como analista de hardware IoT, he procesado el bloque temporal del conjunto de datos proporcionado (que forma parte de la serie de 2 meses). A continuación, presento el informe técnico:</p>
+<h3>1. Día Más Caluroso y Más Frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>18 de diciembre de 2026</strong> (Registró la temperatura máxima absoluta del set de datos con <strong>25.63 °C</strong> en el <code>temp_sensor1</code> a las 20:00 UTC).</li>
-<li><strong>Día más frío:</strong> <strong>23 de diciembre de 2026</strong> (Registró la temperatura mínima absoluta del set de datos con <strong>10.01 °C</strong> en el <code>temp_sensor3</code> a las 13:00 UTC, manteniendo los promedios más bajos durante su ciclo diurno).</li>
+<li><strong>Día Más Caluroso:</strong> <strong>18 de diciembre de 2026</strong> (Registró la temperatura máxima absoluta del periodo con <strong>25.63 °C</strong> en el <code>temp_sensor1</code> a las 20:00 UTC).</li>
+<li><strong>Día Más Frío:</strong> <strong>23 de diciembre de 2026</strong> (Registró la temperatura mínima más baja del periodo con <strong>10.01 °C</strong> en el <code>temp_sensor3</code> a las 13:00 UTC).</li>
 </ul>
-<h3>2. Horas de mayor radiación</h3>
-<p>Los picos de radiación (Visible, Infrarroja y UV) ocurren de forma consistente en la franja horaria central de la tarde:
-*   <strong>Ventana de mayor radiación:</strong> Entre las <strong>18:00 UTC y las 20:00 UTC</strong> diariamente.
-*   <strong>Pico máximo absoluto:</strong> Registrado el <strong>18 de diciembre a las 18:00 UTC</strong>, alcanzando:
-    *   Radiación Vis: <code>675.31</code>
-    *   Radiación IR: <code>5586.58</code>
-    *   Radiación UV: <code>2.24</code></p>
-<h3>3. Diagnóstico de fallas en sensores</h3>
-<p>Se detectaron anomalías críticas de hardware e inconsistencias en los datos que apuntan a dos fallas principales:</p>
-<ul>
-<li><strong>Falla en Sensor de Humedad (Lecturas Negativas / Saturación):</strong> 
-    El sensor de humedad presenta fallas graves de lectura (posiblemente error de <em>overflow</em> en el ADC, descalibración o cortocircuito parcial) arrojando valores negativos imposibles y valores fijos de error. Destacan las caídas repentinas a <strong><code>-999.9</code></strong> (código típico de búfer vacío o sensor desconectado), especialmente visibles en ráfagas durante los días 21, 22 y 23 de diciembre.</li>
-<li><strong>Discrepancia Térmica Consistente:</strong> 
-    Existe una desviación sistemática y constante entre los sensores de temperatura (<code>temp_sensor1</code> &gt; <code>temp_sensor2</code> &gt; <code>temp_sensor3</code>), donde el <em>Sensor 1</em> marca consistentemente entre 1 °C y 2 °C por encima del <em>Sensor 3</em> bajo las mismas condiciones ambientales. Esto sugiere una <strong>degradación en la tornillería térmica/pasta disipadora</strong> o una mala ubicación física del <em>Sensor 1</em> (posible exposición a calor residual de la placa o luz solar directa en su encapsulado).</li>
-</ul>
+<h3>2. Horas de Mayor Radiación</h3>
+<p>Los picos máximos de radiación (visible, infrarroja y UV) se concentran consistentemente en la franja horaria vespertina de <strong>18:00 a 19:00 UTC</strong>. 
+*   <em>Ejemplo pico máximo (18 de diciembre):</em>
+    *   <strong>Radiación IR:</strong> 5,586.58 W/m² (18:00 UTC)
+    *   <strong>Radiación Vis:</strong> 675.31 W/m² (18:00 UTC)
+    *   <strong>Radiación UV:</strong> 2.24 W/m² (18:00 UTC)</p>
+<h3>3. Fallas en Sensores</h3>
+<p>Se detectaron anomalías críticas y comportamientos fuera de rango en la telemetría:
+*   <strong>Sensor de Humedad (Falla Crítica / Fuera de Rango):</strong> Presenta lecturas negativas extremas y recurrentes (por ejemplo, <code>-194.78</code>, <code>-583.43</code>, y valores fijos de error como <code>-999.90</code>). Esto indica un <strong>cortocircuito, pérdida de calibración o fallo en el ADC</strong> del canal de humedad a partir del 18 de diciembre.
+*   <strong>Desviación Térmica:</strong> Existe una discrepancia constante y lógica de ~1°C a 2°C entre <code>temp_sensor1</code> (más alto), <code>temp_sensor2</code> y <code>temp_sensor3</code> (más bajo), lo cual es normal por posicionamiento, pero requiere revisión física para asegurar que no haya degradación en las termoresistencias o termistores.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
