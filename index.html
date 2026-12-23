@@ -14,22 +14,26 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-23 07:58:09
+<p><strong>Última actualización:</strong> 2026-12-23 14:46:40
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Aquí tienes el reporte de análisis de los datos del hardware IoT:</p>
+<p>Como analista de hardware IoT, he procesado el conjunto de datos proporcionado correspondiente al periodo de diciembre de 2026. A continuación, presento el informe con los hallazgos solicitados:</p>
 <h3>1. Día más caluroso y más frío</h3>
-<ul>
-<li><strong>Día más caluroso:</strong> <strong>19 de diciembre de 2026</strong> (registró los picos máximos más altos en el sensor principal, alcanzando los <code>26.56 °C</code> combinados en la franja vespertina).</li>
-<li><strong>Día más frío:</strong> <strong>23 de diciembre de 2026</strong> (presentó las temperaturas mínimas más bajas, descendiendo hasta los <code>10.35 °C</code> en el sensor 3).</li>
-</ul>
+<p>Basándome en los registros de temperatura máxima y mínima de los sensores (<code>temp_sensor1</code>, <code>temp_sensor2</code>, <code>temp_sensor3</code>):
+*   <strong>Día más caluroso:</strong> <strong>2026-12-18</strong> (Registró la temperatura máxima general del periodo con <strong>25.63 °C</strong> a las 20:00 UTC).
+*   <strong>Día más frío:</strong> <strong>2026-12-23</strong> (Registró la temperatura mínima general del periodo con <strong>9.98 °C</strong> en el sensor 3 a las 12:00 UTC).</p>
+<hr />
 <h3>2. Horas de mayor radiación</h3>
-<p>Los niveles máximos de radiación (Visible, Infrarroja y UV) ocurren de manera consistente en la franja horaria del mediodía solar y la tarde, específicamente <strong>entre las 18:00 UTC y las 20:00 UTC</strong>. 
-* <em>Pico máximo registrado:</em> A las <strong>19:00 UTC</strong>, con valores promedio de <code>~678</code> en radiación visible, <code>~5684</code> en IR y <code>~2.26</code> en UV.</p>
+<p>Analizando los picos de radiación visible (<code>radiacion_vis</code>), infrarroja (<code>radiacion_ir</code>) y ultravioleta (<code>radiacion_uv</code>):
+*   La ventana horaria de mayor radiación se concentra sistemáticamente <strong>entre las 18:00 UTC y las 20:00 UTC</strong> (mediodía solar local).
+*   <strong>Pico máximo registrado:</strong> A las <strong>18:00 UTC del 18 de diciembre</strong>, alcanzando valores extremos de <code>675.31</code> (Vis), <code>5586.58</code> (IR) y <code>2.24</code> (UV).</p>
+<hr />
 <h3>3. Falla en sensores</h3>
-<p>Se detectaron anomalías críticas e intermitencias en los sensores:
-* <strong>Sensor de Humedad (Falla Severa):</strong> Presenta lecturas físicas imposibles (valores negativos extremos como <code>-999.9</code>, <code>-583.4</code> y <code>-194.7</code>) de forma repetitiva a partir del 18 de diciembre. Esto indica un <strong>cortocircuito, pérdida de calibración o fallo en el ADC</strong> del canal de humedad relativa.
-* <strong>Sensores de Temperatura (Comportamiento nominal):</strong> Los sensores 1, 2 y 3 muestran una correlación lógica y gradual (el sensor 1 consistentemente más alto que el 3), lo que indica que operan correctamente sin fallas de lectura.</p>
+<p>Se detectaron anomalías críticas y lecturas fuera de rango (posibles fallas de hardware, corrupción de datos o desconexión física):</p>
+<ul>
+<li><strong>Sensor de Humedad (Falla masiva):</strong> Presenta valores negativos recurrentes e imposibles físicamente para la humedad relativa (ej. <code>-194.78</code>, <code>-583.43</code>, y el código de error estándar del firmware <code>-999.9</code>). Esto apunta a un <strong>error de lectura, fallo en el ADC o desconexión del pin de datos</strong> del sensor de humedad a partir del 18 de diciembre.</li>
+<li><strong>Sensores de Temperatura:</strong> Aunque operan dentro de rangos lógicos, se observa una degradación o calibración constante donde <code>temp_sensor1</code> &gt; <code>temp_sensor2</code> &gt; <code>temp_sensor3</code> de manera estricta, lo que podría indicar un sesgo térmico por la ubicación física de los nodos en el bus I2C/SPI.</li>
+</ul>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
