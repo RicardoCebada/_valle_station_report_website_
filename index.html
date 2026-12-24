@@ -14,25 +14,23 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-23 23:53:38
+<p><strong>Última actualización:</strong> 2026-12-24 07:58:30
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el bloque temporal del conjunto de datos proporcionado (que forma parte de la serie de 2 meses). A continuación, presento el informe técnico:</p>
+<p>Como analista de hardware IoT, he procesado los datos meteorológicos recopilados (del 18 al 24 de diciembre). A continuación, presento el informe técnico con los hallazgos solicitados:</p>
 <h3>1. Día Más Caluroso y Más Frío</h3>
 <ul>
-<li><strong>Día Más Caluroso:</strong> <strong>18 de diciembre de 2026</strong> (Registró la temperatura máxima absoluta del periodo con <strong>25.63 °C</strong> en el <code>temp_sensor1</code> a las 20:00 UTC).</li>
-<li><strong>Día Más Frío:</strong> <strong>23 de diciembre de 2026</strong> (Registró la temperatura mínima más baja del periodo con <strong>10.01 °C</strong> en el <code>temp_sensor3</code> a las 13:00 UTC).</li>
+<li><strong>Día más caluroso:</strong> <strong>19 de diciembre de 2026</strong> (Registró los picos máximos de temperatura en el <code>temp_sensor1</code> alcanzando los <strong>25.32 °C</strong> a las 19:00 UTC).</li>
+<li><strong>Día más frío:</strong> <strong>23 de diciembre de 2026</strong> (Registró las temperaturas mínimas absolutas en el <code>temp_sensor3</code> descendiendo hasta los <strong>10.01 °C</strong> a las 13:00 UTC).</li>
 </ul>
 <h3>2. Horas de Mayor Radiación</h3>
-<p>Los picos máximos de radiación (visible, infrarroja y UV) se concentran consistentemente en la franja horaria vespertina de <strong>18:00 a 19:00 UTC</strong>. 
-*   <em>Ejemplo pico máximo (18 de diciembre):</em>
-    *   <strong>Radiación IR:</strong> 5,586.58 W/m² (18:00 UTC)
-    *   <strong>Radiación Vis:</strong> 675.31 W/m² (18:00 UTC)
-    *   <strong>Radiación UV:</strong> 2.24 W/m² (18:00 UTC)</p>
-<h3>3. Fallas en Sensores</h3>
-<p>Se detectaron anomalías críticas y comportamientos fuera de rango en la telemetría:
-*   <strong>Sensor de Humedad (Falla Crítica / Fuera de Rango):</strong> Presenta lecturas negativas extremas y recurrentes (por ejemplo, <code>-194.78</code>, <code>-583.43</code>, y valores fijos de error como <code>-999.90</code>). Esto indica un <strong>cortocircuito, pérdida de calibración o fallo en el ADC</strong> del canal de humedad a partir del 18 de diciembre.
-*   <strong>Desviación Térmica:</strong> Existe una discrepancia constante y lógica de ~1°C a 2°C entre <code>temp_sensor1</code> (más alto), <code>temp_sensor2</code> y <code>temp_sensor3</code> (más bajo), lo cual es normal por posicionamiento, pero requiere revisión física para asegurar que no haya degradación en las termoresistencias o termistores.</p>
+<p>Los picos máximos de radiación ocurren consistentemente en la franja horaria vespertina (mediodía solar local). Los valores más altos registrados corresponden a:
+*   <strong>Ventana horaria:</strong> Entre las <strong>18:00 UTC y las 20:00 UTC</strong>.
+*   <strong>Pico máximo absoluto:</strong> A las <strong>19:00 UTC</strong> (con promedios de radiación visible de hasta <code>673.94 W/m²</code>, radiación infrarroja de <code>5541.13 W/m²</code> y radiación UV de <code>2.23</code>).</p>
+<h3>3. Falla en Sensores</h3>
+<p>Se detectaron anomalías críticas de hardware y telemetría en los datos:
+*   <strong>Sensor de Humedad (Falla Crítica / Fuera de Rango):</strong> Presenta lecturas erróneas con números negativos extremos (ej. <code>-311.07</code>, <code>-999.90</code>) a partir del 19 de diciembre, lo que indica un <strong>cortocircuito, saturación del ADC (Convertidor Analógico-Digital) o desconexión física</strong> del transductor de humedad.
+*   <strong>Sensores de Temperatura:</strong> Aunque funcionan correctamente, presentan un desfase térmico consistente (<code>temp_sensor1</code> &gt; <code>temp_sensor2</code> &gt; <code>temp_sensor3</code>), lo cual es normal por la ubicación física, pero requiere calibración para evitar derivas a largo plazo.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
