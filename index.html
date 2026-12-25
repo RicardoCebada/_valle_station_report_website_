@@ -14,22 +14,32 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-25 14:40:14
+<p><strong>Última actualización:</strong> 2026-12-25 19:29:36
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el conjunto de datos de telemetría ambiental (correspondiente al periodo de diciembre de 2026). A continuación, presento el informe estructurado:</p>
+<p>Como analista de hardware IoT, he procesado el lote de datos correspondiente al periodo analizado. A continuación, presento el informe técnico con los hallazgos solicitados:</p>
 <h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>21 de diciembre de 2026</strong> (registró las temperaturas máximas promedio más altas, alcanzando los <strong>24.69 °C</strong> en la hora pico).</li>
-<li><strong>Día más frío:</strong> <strong>20 de diciembre de 2026</strong> (registró las mínimas absolutas más bajas de la muestra, descendiendo hasta los <strong>9.98 °C</strong> en el sensor 3).</li>
+<li><strong>Día más caluroso:</strong> <strong>21 de diciembre de 2026</strong> (Registró la temperatura máxima absoluta del periodo con <strong>24.48 °C</strong> en el <code>temp_sensor1</code> a las 19:00 UTC).</li>
+<li><strong>Día más frío:</strong> <strong>20 de diciembre de 2026</strong> (Registró la temperatura mínima absoluta del periodo con <strong>9.98 °C</strong> en el <code>temp_sensor3</code> a las 12:00 UTC).</li>
 </ul>
+<hr />
 <h3>2. Horas de mayor radiación</h3>
-<p>Los niveles máximos de energía (tanto visible, infrarroja como ultravioleta) se concentran consistentemente en la franja horaria del mediodía solar y la tarde:
-*   <strong>Pico máximo:</strong> Entre las <strong>18:00 UTC y las 19:00 UTC</strong>, donde la radiación IR superó los <strong>5,500 W/m²</strong> y la UV alcanzó los <strong>2.24</strong>.</p>
-<h3>3. Fallas en sensores</h3>
-<p>Se detectaron anomalías críticas e intermitencias físicas en los módulos de medición:
-*   <strong>Sensor de Humedad (Falla Crítica):</strong> Presenta fallas severas de lectura a partir del 20 de diciembre. Arroja valores negativos físicamente imposibles (ej. <code>-161.65</code>, <code>-534.14</code> y lecturas fijas de error <code>-999.9</code>), lo que indica un cortocircuito, pérdida de calibración o fallo en el ADC (conversor analógico-digital) del higrómetro.
-*   <strong>Sensores de Temperatura (Sensor 1, 2 y 3):</strong> Funcionan correctamente pero muestran un desfase térmico constante (el Sensor 1 es consistentemente ~1.5°C más alto que el Sensor 3), sugiriendo diferencias en la exposición al calor residual del gabinete o mala colocación de la sonda térmica.</p>
+<p>Los picos máximos de radiación (Visible, Infrarroja y UV) se concentran consistentemente en la franja horaria vespertina:
+* <strong>Ventana de mayor radiación:</strong> Entre las <strong>18:00 UTC y las 20:00 UTC</strong> de cada día.
+* <strong>Pico máximo registrado:</strong> El <strong>21 de diciembre a las 19:00 UTC</strong>, alcanzando:
+  * Radiación VIS: <code>673.95</code>
+  * Radiación IR: <code>5541.14</code>
+  * Radiación UV: <code>2.24</code></p>
+<hr />
+<h3>3. Falla en sensores</h3>
+<p>Se han detectado anomalías críticas en el flujo de datos que evidencian fallas de hardware y corrupción de lectura:</p>
+<ul>
+<li><strong>Falla Crítica en Sensor de Humedad (Lecturas fuera de rango):</strong> 
+  El sensor de humedad presenta fallas intermitentes severas (probablemente por saturación de condensación, fallas en el ADC o pérdida de calibración). Genera valores físicamente imposibles como <strong><code>-999.9</code></strong> (código típico de búfer vacío o error de lectura I2C/SPI), además de valores negativos erróneos (ej. <code>-161.65</code>, <code>-534.14</code>, <code>-708.19</code>).</li>
+<li><strong>Desviación térmica nominal (Sensores de Temperatura):</strong> 
+  Se observa una jerarquía estable pero con offset entre los sensores (<code>sensor1</code> &gt; <code>sensor2</code> &gt; <code>sensor3</code>), lo que es normal por ubicación, sin embargo, no se aprecian fallas abiertas (cortocircuitos o valores NaN) en las lecturas de temperatura, operando dentro de rangos lógicos.</li>
+</ul>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
