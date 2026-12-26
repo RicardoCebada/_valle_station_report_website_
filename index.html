@@ -14,22 +14,29 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-26 07:54:43
+<p><strong>Última actualización:</strong> 2026-12-26 14:04:50
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el conjunto de datos proporcionado (que abarca una muestra del periodo de diciembre de 2026). A continuación, presento el diagnóstico operativo:</p>
+<p>Como analista de hardware IoT, he procesado el conjunto de datos proporcionado (que abarca los registros térmicos, barométricos y radiológicos). A continuación, presento el informe técnico:</p>
 <h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>21 de diciembre de 2026</strong> (Registró la temperatura máxima absoluta del periodo con <strong>24.69 °C</strong> en el <code>temp_sensor1</code> a las 20:00 UTC).</li>
-<li><strong>Día más frío:</strong> <strong>23 de diciembre de 2026</strong> (Registró la temperatura mínima absoluta del periodo con <strong>10.01 °C</strong> en el <code>temp_sensor3</code> a las 13:00 UTC).</li>
+<li><strong>Día más caluroso:</strong> <strong>22 de diciembre de 2026</strong> (Registró los picos máximos de temperatura general, alcanzando hasta <strong>24.74 °C</strong> en el <code>temp_sensor1</code> a las 20:00 UTC).</li>
+<li><strong>Día más frío:</strong> <strong>23 de diciembre de 2026</strong> (Presentó las temperaturas mínimas más bajas del periodo analizado, descendiendo hasta <strong>10.01 °C</strong> en el <code>temp_sensor3</code> a las 13:00 UTC).</li>
 </ul>
 <h3>2. Horas de mayor radiación</h3>
-<p>Los picos máximos de radiación (Visible, Infrarroja y UV) se concentran consistentemente en la franja horaria central del día, específicamente <strong>entre las 18:00 y las 20:00 UTC</strong>. 
-*   <em>Nota técnica:</em> El valor máximo registrado ocurrió el <strong>21 de diciembre a las 19:00 UTC</strong>, alcanzando $673.94\text{ W/m}^2$ (Vis), $5541.13\text{ W/m}^2$ (IR) y un índice UV de $2.23$.</p>
+<p>Los niveles de radiación (Visible, Infrarroja y UV) muestran un comportamiento estacional diario predecible, con sus picos máximos concentrados en la franja vespertina:
+* <strong>Franja horaria pico:</strong> Entre las <strong>17:00 UTC y las 20:00 UTC</strong> (aproximadamente al atardecer solar).
+* <strong>Máximo absoluto registrado:</strong> Ocurrió el <strong>21 y 22 de diciembre a las 19:00 UTC</strong>, alcanzando picos de:
+  * Radiación Infrarroja (IR): <strong>~5,541 W/m²</strong>
+  * Radiación Visible (VIS): <strong>~673 W/m²</strong>
+  * Radiación UV: <strong>~2.23 W/m²</strong></p>
 <h3>3. Falla en sensores</h3>
-<p>Se detectaron anomalías críticas en la telemetría que evidencian fallas de hardware y corrupción de datos:
-*   <strong>Sensor de Humedad (Falla Crítica):</strong> Presenta lecturas inválidas recurrentes y extremas, como valores negativos imposibles (<strong>$-999.9$</strong> o el rango de <strong>$-832$ a $-349$</strong>). Esto indica un cortocircuito, pérdida de calibración o un desbordamiento de búfer (<em>buffer overflow</em>) en el firmware del sensor de humedad a partir del 21 de diciembre.
-*   <strong>Desviación térmica (<code>temp_sensor1</code> vs <code>temp_sensor3</code>):</strong> Existe una delta térmica constante de aproximadamente <strong>$1.5^\circ\text{C}$ a $2^\circ\text{C}$</strong> entre el sensor 1 y el sensor 3. Aunque puede deberse a la ubicación física, es recomendable revisar el aislamiento térmico del <code>temp_sensor3</code> por posibles lecturas sesgadas a la baja.</p>
+<p>El análisis de integridad de los datos revela anomalías críticas y comportamientos fuera de rango en los sensores:
+* <strong>Falla en el Sensor de Humedad (Lecturas negativas y anómalas):</strong> 
+  * Se detectaron múltiples valores negativos imposibles para la humedad relativa (ej. <code>-832.13</code>, <code>-943.98</code> y caídas constantes a exactamente <strong><code>-999.9</code></strong>). 
+  * <em>Diagnóstico:</em> El sensor de humedad presenta fallas intermitentes de comunicación (probablemente <em>timeouts</em> o corrupción de trama I2C/SPI) o se encuentra en un estado de saturación/error de hardware que arroja códigos de error fijos (<code>-999.9</code>).
+* <strong>Estabilidad térmica:</strong> 
+  * Los sensores de temperatura (<code>temp_sensor1</code>, <code>temp_sensor2</code>, <code>temp_sensor3</code>) muestran lecturas coherentes entre sí con una gradiente lógica (el sensor 1 consistentemente más alto que el 3), lo que indica que el subsistema térmico opera correctamente a pesar del fallo en la humedad.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
