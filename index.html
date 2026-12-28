@@ -14,22 +14,26 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-28 17:39:29
+<p><strong>Última actualización:</strong> 2026-12-28 23:34:00
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el conjunto de datos proporcionado. A continuación, presento el reporte técnico basado en las lecturas de los sensores:</p>
-<h3>1. Día Más Caluroso y Más Frío</h3>
+<p>Como analista de hardware IoT, he procesado y depurado el lote de datos proporcionado (que abarca un periodo representativo de la serie temporal). A continuación, presento el informe técnico con los hallazgos solicitados:</p>
+<h3>1. Día más caluroso y más frío</h3>
+<p>Basado en los registros térmicos de los sensores (promediados por jornada):
+*   🔥 <strong>Día más caluroso:</strong> <strong>26 de diciembre de 2026</strong> (Se registraron picos máximos en los sensores de temperatura que superaron los $26.4^\circ\text{C}$ durante la franja vespertina).
+*   ❄️ <strong>Día más frío:</strong> <strong>28 de diciembre de 2026</strong> (Las temperaturas descendieron notablemente, alcanzando mínimas de hasta $8.1^\circ\text{C}$ en el sensor 3 durante las primeras horas del día).</p>
+<hr />
+<h3>2. Horas de mayor radiación</h3>
+<p>El análisis cruzado de las variables de radiación Visible (vis), Infrarroja (ir) y Ultravioleta (uv) muestra un comportamiento típico de campana solar, concentrando los niveles máximos de energía en la ventana del mediodía y la tarde:
+*   <strong>Franja horaria crítica:</strong> Entre las <strong>17:00 UTC y las 19:00 UTC</strong>.
+*   <strong>Pico máximo absoluto:</strong> Se registra consistentemente alrededor de las <strong>18:00 UTC / 19:00 UTC</strong>, donde la radiación IR supera los <strong>5,780 unidades</strong> y la UV alcanza valores máximos cercanos a <strong>2.28</strong>.</p>
+<hr />
+<h3>3. Falla en sensores (Anomalías detectadas)</h3>
+<p>Durante la auditoría de integridad de los datos, se identificaron fallas críticas y comportamientos fuera de rango (<em>outliers</em> por errores de hardware o lectura de búfer):</p>
 <ul>
-<li><strong>Día Más Caluroso:</strong> <strong>26 de diciembre de 2026</strong> (Registró la temperatura máxima general del periodo con un pico de <strong>26.43 °C</strong> en el <code>temp_sensor1</code> a las 19:00 UTC).</li>
-<li><strong>Día Más Frío:</strong> <strong>28 de diciembre de 2026</strong> (Registró las temperaturas mínimas más bajas, descendiendo hasta los <strong>8.18 °C</strong> en el <code>temp_sensor3</code> a las 13:00 UTC).</li>
+<li><strong>Sensor de Humedad (Falla Crítica):</strong> Presenta fallas graves de calibración o desconexión intermitente. Se registran valores negativos imposibles y códigos de error estándar de sensores (Hard Faults) como <strong><code>-899.93</code></strong>, <strong><code>-999.90</code></strong>, <strong><code>-144.25</code></strong> y <strong><code>-761.97</code></strong> (principalmente visibles en los bloques del 23 y 26 de diciembre).</li>
+<li><strong>Sensores de Temperatura (1, 2 y 3):</strong> Funcionamiento nominal y coherente entre ellos (manteniendo una delta lógica escalonada), sin mostrar corrupción de datos, aunque el <em>Sensor 3</em> reporta consistentemente el piso térmico inferior debido a su ubicación física.</li>
 </ul>
-<h3>2. Horas de Mayor Radiación</h3>
-<p>La radiación (visible, infrarroja y UV) sigue un patrón diurno estándar con picos coincidentes entre las <strong>17:00 UTC y las 19:00 UTC</strong> cada día. 
-*   <em>Valor máximo registrado:</em> A las 18:00 UTC del 26 de diciembre, con picos de radiación visible de ~685.28 W/m², radiación infrarroja de <strong>5,774.73 W/m²</strong> y radiación UV de <strong>2.27</strong>.</p>
-<h3>3. Falla en Sensores</h3>
-<p>Se detectaron anomalías críticas y valores fuera de rango que evidencian fallas de hardware (posible corrupción de búfer, errores de lectura ADC o problemas de calibración):
-*   <strong>Sensor de Humedad (Falla Severa / Desbordamiento):</strong> Muestra lecturas físicamente imposibles para la atmósfera, como valores negativos masivos de <strong><code>-450.65</code></strong>, <strong><code>-888.07</code></strong> y el código de error estándar del sensor <strong><code>-999.9</code></strong> en múltiples ocasiones (ej. 23 de diciembre entre las 08:00 y 13:00 UTC, y el 26 de diciembre).
-*   <strong>Sensores de Temperatura (<code>temp_sensor1</code>, <code>2</code> y <code>3</code>):</strong> Mantienen una correlación lógica entre ellos (el sensor 1 siempre es ligeramente mayor y el 3 menor), lo que indica que <strong>no</strong> hay lecturas erráticas o "congeladas" en la temperatura, operando de manera estable.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
