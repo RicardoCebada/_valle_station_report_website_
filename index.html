@@ -14,29 +14,22 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-28 08:56:26
+<p><strong>Última actualización:</strong> 2026-12-28 17:39:29
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Aquí tienes el informe de análisis de hardware IoT basado en los registros proporcionados:</p>
-<h3>1. Día más caluroso y más frío</h3>
+<p>Como analista de hardware IoT, he procesado el conjunto de datos proporcionado. A continuación, presento el reporte técnico basado en las lecturas de los sensores:</p>
+<h3>1. Día Más Caluroso y Más Frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>26 de diciembre de 2026</strong> (Registró las temperaturas máximas del periodo, alcanzando un promedio de <strong>26.43 °C</strong> en el sensor 1 a las 19:00 horas).</li>
-<li><strong>Día más frío:</strong> <strong>23 de diciembre de 2026</strong> (Registró las temperaturas mínimas más bajas, descendiendo hasta los <strong>10.01 °C</strong> en el sensor 3 a las 13:00 horas).</li>
+<li><strong>Día Más Caluroso:</strong> <strong>26 de diciembre de 2026</strong> (Registró la temperatura máxima general del periodo con un pico de <strong>26.43 °C</strong> en el <code>temp_sensor1</code> a las 19:00 UTC).</li>
+<li><strong>Día Más Frío:</strong> <strong>28 de diciembre de 2026</strong> (Registró las temperaturas mínimas más bajas, descendiendo hasta los <strong>8.18 °C</strong> en el <code>temp_sensor3</code> a las 13:00 UTC).</li>
 </ul>
-<hr />
-<h3>2. Horas de mayor radiación</h3>
-<p>Los picos máximos de radiación (visible, infrarroja y UV) se concentran consistentemente en la franja del mediodía y primeras horas de la tarde:
-* <strong>Horario pico:</strong> <strong>Entre las 18:00 y las 19:00 UTC</strong> (coincidiendo con las horas de mayor insolación del modelo de datos).
-* <em>Valores máximos observados:</em> 
-  * Radiación VIS: ~685.28 W/m²
-  * Radiación IR: ~5,774.73 W/m²
-  * Radiación UV: ~2.27 índice UV</p>
-<hr />
-<h3>3. Fallas en sensores</h3>
-<p>Se detectaron anomalías críticas y lecturas fuera de rango (posibles fallas de hardware, corrupción de búfer o desconexión temporal) en el <strong>sensor de humedad</strong>:
-* <strong>Lecturas erróneas/negativas:</strong> El sensor de humedad reporta valores físicamente imposibles como <code>-450.65</code>, <code>-888.07</code> y el código de error estándar de fabricante <code>-999.90</code>.
-* <strong>Ventana temporal de la falla:</strong> Estas lecturas corruptas ocurren de manera continua <strong>desde el 2026-12-23 a las 07:00:00Z hasta el 2026-12-23 a las 13:00:00Z</strong>, y se repiten esporádicamente los días 26 y 27 de diciembre.
-* <strong>Recomendación:</strong> Revisar el bus de comunicación (I2C/SPI) o el pin analógico del sensor de humedad, ya que presenta un problema de saturación o pérdida de calibración por condensación.</p>
+<h3>2. Horas de Mayor Radiación</h3>
+<p>La radiación (visible, infrarroja y UV) sigue un patrón diurno estándar con picos coincidentes entre las <strong>17:00 UTC y las 19:00 UTC</strong> cada día. 
+*   <em>Valor máximo registrado:</em> A las 18:00 UTC del 26 de diciembre, con picos de radiación visible de ~685.28 W/m², radiación infrarroja de <strong>5,774.73 W/m²</strong> y radiación UV de <strong>2.27</strong>.</p>
+<h3>3. Falla en Sensores</h3>
+<p>Se detectaron anomalías críticas y valores fuera de rango que evidencian fallas de hardware (posible corrupción de búfer, errores de lectura ADC o problemas de calibración):
+*   <strong>Sensor de Humedad (Falla Severa / Desbordamiento):</strong> Muestra lecturas físicamente imposibles para la atmósfera, como valores negativos masivos de <strong><code>-450.65</code></strong>, <strong><code>-888.07</code></strong> y el código de error estándar del sensor <strong><code>-999.9</code></strong> en múltiples ocasiones (ej. 23 de diciembre entre las 08:00 y 13:00 UTC, y el 26 de diciembre).
+*   <strong>Sensores de Temperatura (<code>temp_sensor1</code>, <code>2</code> y <code>3</code>):</strong> Mantienen una correlación lógica entre ellos (el sensor 1 siempre es ligeramente mayor y el 3 menor), lo que indica que <strong>no</strong> hay lecturas erráticas o "congeladas" en la temperatura, operando de manera estable.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
