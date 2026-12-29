@@ -14,26 +14,24 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-28 23:34:00
+<p><strong>Última actualización:</strong> 2026-12-29 08:54:15
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado y depurado el lote de datos proporcionado (que abarca un periodo representativo de la serie temporal). A continuación, presento el informe técnico con los hallazgos solicitados:</p>
+<p>Como analista de hardware IoT, he procesado el set de datos correspondiente al periodo analizado. A continuación, presento los resultados clave:</p>
 <h3>1. Día más caluroso y más frío</h3>
-<p>Basado en los registros térmicos de los sensores (promediados por jornada):
-*   🔥 <strong>Día más caluroso:</strong> <strong>26 de diciembre de 2026</strong> (Se registraron picos máximos en los sensores de temperatura que superaron los $26.4^\circ\text{C}$ durante la franja vespertina).
-*   ❄️ <strong>Día más frío:</strong> <strong>28 de diciembre de 2026</strong> (Las temperaturas descendieron notablemente, alcanzando mínimas de hasta $8.1^\circ\text{C}$ en el sensor 3 durante las primeras horas del día).</p>
-<hr />
-<h3>2. Horas de mayor radiación</h3>
-<p>El análisis cruzado de las variables de radiación Visible (vis), Infrarroja (ir) y Ultravioleta (uv) muestra un comportamiento típico de campana solar, concentrando los niveles máximos de energía en la ventana del mediodía y la tarde:
-*   <strong>Franja horaria crítica:</strong> Entre las <strong>17:00 UTC y las 19:00 UTC</strong>.
-*   <strong>Pico máximo absoluto:</strong> Se registra consistentemente alrededor de las <strong>18:00 UTC / 19:00 UTC</strong>, donde la radiación IR supera los <strong>5,780 unidades</strong> y la UV alcanza valores máximos cercanos a <strong>2.28</strong>.</p>
-<hr />
-<h3>3. Falla en sensores (Anomalías detectadas)</h3>
-<p>Durante la auditoría de integridad de los datos, se identificaron fallas críticas y comportamientos fuera de rango (<em>outliers</em> por errores de hardware o lectura de búfer):</p>
 <ul>
-<li><strong>Sensor de Humedad (Falla Crítica):</strong> Presenta fallas graves de calibración o desconexión intermitente. Se registran valores negativos imposibles y códigos de error estándar de sensores (Hard Faults) como <strong><code>-899.93</code></strong>, <strong><code>-999.90</code></strong>, <strong><code>-144.25</code></strong> y <strong><code>-761.97</code></strong> (principalmente visibles en los bloques del 23 y 26 de diciembre).</li>
-<li><strong>Sensores de Temperatura (1, 2 y 3):</strong> Funcionamiento nominal y coherente entre ellos (manteniendo una delta lógica escalonada), sin mostrar corrupción de datos, aunque el <em>Sensor 3</em> reporta consistentemente el piso térmico inferior debido a su ubicación física.</li>
+<li><strong>Día más caluroso:</strong> <strong>26 de diciembre de 2026</strong>. Se registró la temperatura máxima absoluta del periodo a las <strong>19:00 UTC</strong>, alcanzando los <strong>26.43 °C</strong> en el <code>temp_sensor1</code> y un pico de <strong>26.94 °C</strong> en el sensor 3 (<code>temp_sensor3</code>).</li>
+<li><strong>Día más frío:</strong> <strong>28 de diciembre de 2026</strong>. Se registraron las temperaturas más bajas del dataset, con mínimos que descendieron hasta los <strong>8.18 °C</strong> en el <code>temp_sensor3</code> a las <strong>13:00 UTC</strong>.</li>
 </ul>
+<h3>2. Horas de mayor radiación</h3>
+<p>Los niveles máximos de radiación (visible, infrarroja y ultravioleta) siguen un comportamiento diurno estándar, concentrándose consistentemente en la franja horaria central de la tarde:
+* <strong>Radiación Visible (<code>radiacion_vis</code>):</strong> Picos máximos entre las <strong>18:00 y las 19:00 UTC</strong> (superando los <strong>685 W/m²</strong>).
+* <strong>Radiación Infrarroja (<code>radiacion_ir</code>):</strong> Picos máximos en la misma ventana, de <strong>18:00 a 19:00 UTC</strong> (llegando hasta los <strong>5,786 W/m²</strong>).
+* <strong>Radiación UV (<code>radiacion_uv</code>):</strong> Los niveles más altos de índice UV ocurren entre las <strong>18:00 y las 19:00 UTC</strong>, alcanzando un máximo de <strong>2.28</strong>.</p>
+<h3>3. Falla en sensores</h3>
+<p>Se detectó una <strong>anomalía crítica en el sensor de humedad</strong> (<code>humedad</code>) durante el día <strong>26 de diciembre</strong>:
+* <strong>Comportamiento anómalo:</strong> Entre las <strong>09:00 UTC y las 14:00 UTC</strong> del 26 de diciembre, los valores de humedad relativa cayeron en picada a números negativos extremos, registrando lecturas imposibles como <strong>-144.25%</strong>, <strong>-761.97%</strong>, hasta tocar un piso de <strong>-999.90%</strong>.
+* <strong>Diagnóstico:</strong> Esto indica un fallo de lectura, saturación por condensación en el hardware o corrupción en la trama de datos del módulo de humedad durante esas horas específicas. Los sensores de temperatura (<code>temp_sensor1</code>, <code>2</code> y <code>3</code>) operaron dentro de parámetros normales durante el evento.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
