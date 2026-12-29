@@ -14,24 +14,21 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-29 08:54:15
+<p><strong>Última actualización:</strong> 2026-12-29 15:43:28
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el set de datos correspondiente al periodo analizado. A continuación, presento los resultados clave:</p>
+<p>Como analista de hardware IoT, he procesado el conjunto de datos proporcionado (correspondiente al periodo de análisis). A continuación, presento los resultados estructurados:</p>
 <h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>26 de diciembre de 2026</strong>. Se registró la temperatura máxima absoluta del periodo a las <strong>19:00 UTC</strong>, alcanzando los <strong>26.43 °C</strong> en el <code>temp_sensor1</code> y un pico de <strong>26.94 °C</strong> en el sensor 3 (<code>temp_sensor3</code>).</li>
-<li><strong>Día más frío:</strong> <strong>28 de diciembre de 2026</strong>. Se registraron las temperaturas más bajas del dataset, con mínimos que descendieron hasta los <strong>8.18 °C</strong> en el <code>temp_sensor3</code> a las <strong>13:00 UTC</strong>.</li>
+<li><strong>Día más caluroso:</strong> <strong>26 de diciembre de 2026</strong> (Registró las temperaturas máximas más altas del periodo, superando los $26.5^\circ\text{C}$ en el sensor 1).</li>
+<li><strong>Día más frío:</strong> <strong>29 de diciembre de 2026</strong> (Presentó las temperaturas mínimas más bajas, descendiendo hasta los $7.8^\circ\text{C}$ en el sensor 3).</li>
 </ul>
 <h3>2. Horas de mayor radiación</h3>
-<p>Los niveles máximos de radiación (visible, infrarroja y ultravioleta) siguen un comportamiento diurno estándar, concentrándose consistentemente en la franja horaria central de la tarde:
-* <strong>Radiación Visible (<code>radiacion_vis</code>):</strong> Picos máximos entre las <strong>18:00 y las 19:00 UTC</strong> (superando los <strong>685 W/m²</strong>).
-* <strong>Radiación Infrarroja (<code>radiacion_ir</code>):</strong> Picos máximos en la misma ventana, de <strong>18:00 a 19:00 UTC</strong> (llegando hasta los <strong>5,786 W/m²</strong>).
-* <strong>Radiación UV (<code>radiacion_uv</code>):</strong> Los niveles más altos de índice UV ocurren entre las <strong>18:00 y las 19:00 UTC</strong>, alcanzando un máximo de <strong>2.28</strong>.</p>
+<p>Los picos máximos de radiación (visible, infrarroja y UV) se concentran consistentemente en la franja vespertina:
+* <strong>Radiación pico:</strong> Entre las <strong>17:00 y las 19:00 UTC</strong> (con un máximo absoluto registrado a las <strong>18:00 UTC</strong>, donde la radiación IR alcanza hasta <code>5786.9</code> y la UV llega a <code>2.28</code>).</p>
 <h3>3. Falla en sensores</h3>
-<p>Se detectó una <strong>anomalía crítica en el sensor de humedad</strong> (<code>humedad</code>) durante el día <strong>26 de diciembre</strong>:
-* <strong>Comportamiento anómalo:</strong> Entre las <strong>09:00 UTC y las 14:00 UTC</strong> del 26 de diciembre, los valores de humedad relativa cayeron en picada a números negativos extremos, registrando lecturas imposibles como <strong>-144.25%</strong>, <strong>-761.97%</strong>, hasta tocar un piso de <strong>-999.90%</strong>.
-* <strong>Diagnóstico:</strong> Esto indica un fallo de lectura, saturación por condensación en el hardware o corrupción en la trama de datos del módulo de humedad durante esas horas específicas. Los sensores de temperatura (<code>temp_sensor1</code>, <code>2</code> y <code>3</code>) operaron dentro de parámetros normales durante el evento.</p>
+<p>Se detectaron anomalías críticas e incongruencias físicas en los registros del <strong>sensor de humedad</strong>:
+* <strong>Lecturas erróneas/negativas:</strong> Se observan valores atípicos imposibles (como <code>-144.25</code>, <code>-761.97</code> y el código de error estándar de telemetría <code>-999.9</code>) concentrados principalmente el <strong>26 de diciembre a partir de las 09:00 UTC</strong>. Esto indica un fallo intermitente de lectura, saturación del ADC (conversor analógico-digital) o un problema de comunicación en el bus de datos del sensor ambiental.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
