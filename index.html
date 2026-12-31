@@ -14,24 +14,24 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-30 23:22:00
+<p><strong>Última actualización:</strong> 2026-12-31 08:42:35
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el fragmento del registro de sensores (correspondiente al periodo analizado). A continuación, presento los resultados estructurados:</p>
+<p>Como analista de hardware IoT, he procesado el bloque de telemetría registrado (correspondiente a una ventana de los datos analizados). A continuación, presento el informe técnico:</p>
 <h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>26 de diciembre de 2026</strong> (Registró los picos máximos de temperatura con más de <code>26.5 °C</code> en múltiples sensores).</li>
-<li><strong>Día más frío:</strong> <strong>28 de diciembre de 2026</strong> (Registró las temperaturas mínimas absolutas del periodo, descendiendo hasta los <code>7.7 °C</code> en el sensor 3).</li>
+<li><strong>Día más caluroso:</strong> <strong>26 de diciembre de 2026</strong>. Se registró la temperatura máxima del periodo analizado, alcanzando los <strong>26.43 °C</strong> en el sensor principal (Sensor 1) a las 19:00 UTC.</li>
+<li><strong>Día más frío:</strong> <strong>30 de diciembre de 2026</strong> (con registros mínimos similares el 28 y 29). La temperatura más baja del periodo se documentó a las 13:00 UTC con <strong>9.16 °C</strong> (Sensor 3).</li>
 </ul>
-<hr />
 <h3>2. Horas de mayor radiación</h3>
-<p>Los picos máximos de radiación (Visible, Infrarroja y UV) se concentran consistentemente en la franja central de la tarde, específicamente entre las <strong>18:00 y las 19:00 UTC</strong>. 
-* <em>Ejemplo (28 de Dic):</em> A las 19:00 se registró el pico máximo del periodo con <code>682.94 W/m²</code> en radiación visible y <code>5786.94 W/m²</code> en radiación IR.</p>
-<hr />
+<p>Los picos máximos de radiación ocurren consistentemente en la franja horaria del mediodía solar/tarde, específicamente <strong>entre las 18:00 UTC y las 20:00 UTC</strong>:
+* <strong>Radiación Visible (VIS):</strong> Picos de hasta <strong>~689 W/m²</strong> (registrados a las 18:00 UTC).
+* <strong>Radiación Infrarroja (IR):</strong> Picos máximos de hasta <strong>~5,857 W/m²</strong> (registrados a las 18:00 UTC).
+* <strong>Radiación Ultravioleta (UV):</strong> Picos máximos de hasta <strong>~2.29 UV Index</strong> (registrados a las 18:00 UTC).</p>
 <h3>3. Falla en sensores</h3>
-<p>Se detectó una <strong>anomalía crítica</strong> en el sensor de <strong>humedad</strong> durante el día <strong>26 de diciembre</strong>. 
-* <strong>Diagnóstico:</strong> El sensor arrojó valores negativos anómalos y fuera de rango físico (ej. <code>-144.25</code>, <code>-761.97</code> y un piso fijo de fallo en <code>-999.9</code>) entre las <strong>09:00 y las 14:00 UTC</strong>. 
-* <strong>Causa probable:</strong> Saturación por condensación de rocío matutino o pérdida temporal de comunicación en el bus de datos del módulo de humedad, requiriendo un reinicio por <em>Watchdog</em> o reemplazo de calibración. Los sensores de temperatura (1, 2 y 3) operaron dentro de parámetros normales con desviaciones coherentes entre sí.</p>
+<p>Se detectó una <strong>anomalía crítica de hardware</strong> en el sistema de medición de <strong>humedad</strong> durante el día 26 de diciembre:
+* El sensor comenzó a arrojar valores negativos anómalos a partir de las 09:00 UTC (<code>-144.25%</code>), escalando a lecturas físicamente imposibles como <code>-761.97%</code> y llegando a un tope de saturación por error de lectura de <strong><code>-999.90%</code></strong> entre las 11:00 y las 14:00 UTC.
+* <em>Diagnóstico:</em> Posible falla por cortocircuito transitorio, condensación en el circuito integrado del sensor o corrupción en el bus de comunicación I2C/ADC debido a humedad extrema en el ambiente (la humedad relativa exterior rondaba el 96%).</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
