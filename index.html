@@ -14,24 +14,22 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-31 08:42:35
+<p><strong>Última actualización:</strong> 2026-12-31 15:12:58
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el bloque de telemetría registrado (correspondiente a una ventana de los datos analizados). A continuación, presento el informe técnico:</p>
+<p>Como analista de hardware IoT procesando el lote de datos proporcionado, aquí tienes el informe correspondiente:</p>
 <h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>26 de diciembre de 2026</strong>. Se registró la temperatura máxima del periodo analizado, alcanzando los <strong>26.43 °C</strong> en el sensor principal (Sensor 1) a las 19:00 UTC.</li>
-<li><strong>Día más frío:</strong> <strong>30 de diciembre de 2026</strong> (con registros mínimos similares el 28 y 29). La temperatura más baja del periodo se documentó a las 13:00 UTC con <strong>9.16 °C</strong> (Sensor 3).</li>
+<li><strong>Día más caluroso:</strong> <strong>26 de diciembre de 2026</strong>. Se registró la temperatura máxima global del periodo en el <code>temp_sensor1</code> con <strong>26.43 °C</strong> a las 19:00 UTC.</li>
+<li><strong>Día más frío:</strong> <strong>29 de diciembre de 2026</strong> (con registros muy similares el 30 y 31). La temperatura mínima descendió hasta los <strong>7.88 °C</strong> registrados en el <code>temp_sensor3</code> a las 13:00 UTC.</li>
 </ul>
 <h3>2. Horas de mayor radiación</h3>
-<p>Los picos máximos de radiación ocurren consistentemente en la franja horaria del mediodía solar/tarde, específicamente <strong>entre las 18:00 UTC y las 20:00 UTC</strong>:
-* <strong>Radiación Visible (VIS):</strong> Picos de hasta <strong>~689 W/m²</strong> (registrados a las 18:00 UTC).
-* <strong>Radiación Infrarroja (IR):</strong> Picos máximos de hasta <strong>~5,857 W/m²</strong> (registrados a las 18:00 UTC).
-* <strong>Radiación Ultravioleta (UV):</strong> Picos máximos de hasta <strong>~2.29 UV Index</strong> (registrados a las 18:00 UTC).</p>
+<p>Los picos máximos de radiación (visible, infrarroja y UV) se concentran invariablemente en la franja central del día, específicamente <strong>entre las 18:00 y las 19:00 UTC</strong> de cada jornada. 
+*   <em>Ejemplo pico:</em> El 28 de diciembre a las 19:00 UTC se alcanzó el máximo de radiación infrarroja (<code>radiacion_ir</code>) con <strong>5786.94 W/m²</strong> y radiación UV con <strong>2.28</strong>.</p>
 <h3>3. Falla en sensores</h3>
-<p>Se detectó una <strong>anomalía crítica de hardware</strong> en el sistema de medición de <strong>humedad</strong> durante el día 26 de diciembre:
-* El sensor comenzó a arrojar valores negativos anómalos a partir de las 09:00 UTC (<code>-144.25%</code>), escalando a lecturas físicamente imposibles como <code>-761.97%</code> y llegando a un tope de saturación por error de lectura de <strong><code>-999.90%</code></strong> entre las 11:00 y las 14:00 UTC.
-* <em>Diagnóstico:</em> Posible falla por cortocircuito transitorio, condensación en el circuito integrado del sensor o corrupción en el bus de comunicación I2C/ADC debido a humedad extrema en el ambiente (la humedad relativa exterior rondaba el 96%).</p>
+<p>Se detecta una anomalía crítica e intermitente en el <strong>sensor de humedad</strong>. 
+*   <strong>Diagnóstico:</strong> El sensor arroja valores físicos imposibles (negativos extremos) como <code>-144.25%</code>, <code>-761.97%</code> y el código de error por saturación/desconexión <code>-999.9%</code> (presente repetidamente los días 26 de diciembre entre las 09:00 y 14:00 UTC). 
+*   <strong>Acción requerida:</strong> Revisar el bus de comunicación (I2C/SPI o ADC) o proceder al reemplazo físico del módulo higrométrico por fallo en la etapa de lectura o calibración.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
