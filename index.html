@@ -14,22 +14,25 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2026-12-31 15:12:58
+<p><strong>Última actualización:</strong> 2026-12-31 20:44:00
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT procesando el lote de datos proporcionado, aquí tienes el informe correspondiente:</p>
+<p>Como analista de hardware IoT, he procesado el lote de datos correspondiente al periodo analizado (26 al 31 de diciembre de 2026). A continuación, presento el informe técnico:</p>
 <h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>26 de diciembre de 2026</strong>. Se registró la temperatura máxima global del periodo en el <code>temp_sensor1</code> con <strong>26.43 °C</strong> a las 19:00 UTC.</li>
-<li><strong>Día más frío:</strong> <strong>29 de diciembre de 2026</strong> (con registros muy similares el 30 y 31). La temperatura mínima descendió hasta los <strong>7.88 °C</strong> registrados en el <code>temp_sensor3</code> a las 13:00 UTC.</li>
+<li><strong>Día más caluroso:</strong> <strong>31 de diciembre de 2026</strong>, registrando una temperatura máxima pico de <strong>27.10 °C</strong> en el <code>temp_sensor1</code> a las 19:00 UTC.</li>
+<li><strong>Día más frío:</strong> <strong>29 de diciembre de 2026</strong>, registrando una temperatura mínima de <strong>7.88 °C</strong> en el <code>temp_sensor3</code> a las 13:00 UTC (con un promedio general descendiendo cerca de los 8°C durante la madrugada).</li>
 </ul>
 <h3>2. Horas de mayor radiación</h3>
-<p>Los picos máximos de radiación (visible, infrarroja y UV) se concentran invariablemente en la franja central del día, específicamente <strong>entre las 18:00 y las 19:00 UTC</strong> de cada jornada. 
-*   <em>Ejemplo pico:</em> El 28 de diciembre a las 19:00 UTC se alcanzó el máximo de radiación infrarroja (<code>radiacion_ir</code>) con <strong>5786.94 W/m²</strong> y radiación UV con <strong>2.28</strong>.</p>
+<p>Los picos máximos de radiación (Visible, Infrarroja y UV) ocurren de manera consistente en la franja horaria central de la tarde, específicamente <strong>entre las 18:00 y las 19:00 UTC</strong>. 
+* <em>Ejemplo pico (30 de diciembre):</em>
+  * <strong>Radiación Visible:</strong> ~689.0 W/m² (18:00 UTC)
+  * <strong>Radiación IR:</strong> ~5857.3 W/m² (18:00 UTC)
+  * <strong>Radiación UV:</strong> ~2.29 Índices UV (18:00 UTC)</p>
 <h3>3. Falla en sensores</h3>
-<p>Se detecta una anomalía crítica e intermitente en el <strong>sensor de humedad</strong>. 
-*   <strong>Diagnóstico:</strong> El sensor arroja valores físicos imposibles (negativos extremos) como <code>-144.25%</code>, <code>-761.97%</code> y el código de error por saturación/desconexión <code>-999.9%</code> (presente repetidamente los días 26 de diciembre entre las 09:00 y 14:00 UTC). 
-*   <strong>Acción requerida:</strong> Revisar el bus de comunicación (I2C/SPI o ADC) o proceder al reemplazo físico del módulo higrométrico por fallo en la etapa de lectura o calibración.</p>
+<p>Se detectó una <strong>anomalía crítica en el sensor de humedad</strong> (<code>humedad</code>):
+* El sensor arroja valores negativos extremos y físicamente imposibles para la atmósfera (ej. <code>-144.25%</code>, <code>-761.97%</code> y el tope de falla de <code>-999.90%</code>) registrados de manera intermitente a partir del <strong>26 de diciembre entre las 09:00 y las 14:00 UTC</strong>.
+* <strong>Diagnóstico:</strong> El sensor de humedad presenta un fallo por saturación del conversor analógico-digital (ADC), pérdida de calibración o daño en el hardware de lectura, requiriendo reemplazo o un <em>hard reset</em> de la circuitería. Los sensores de temperatura y radiación operan dentro de parámetros normales.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
