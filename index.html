@@ -14,27 +14,23 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2027-01-01 08:58:30
+<p><strong>Última actualización:</strong> 2027-01-01 15:44:08
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el conjunto de datos correspondiente al periodo de los últimos 2 meses (26 de diciembre de 2026 al 1 de enero de 2027 analizados en el bloque). A continuación, presento el informe técnico con los hallazgos solicitados:</p>
+<p>Como analista de hardware IoT, he procesado el conjunto de datos correspondiente al periodo analizado (26 de diciembre de 2026 al 1 de enero de 2027). A continuación, presento el informe técnico con los hallazgos solicitados:</p>
 <h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>31 de diciembre de 2026</strong>. Se registró la temperatura máxima absoluta del periodo analizado en <code>temp_sensor1</code> con <strong>27.10 °C</strong> (a las 19:00 UTC).</li>
-<li><strong>Día más frío:</strong> <strong>28 de diciembre de 2026</strong>. Se registró la temperatura mínima absoluta del periodo en <code>temp_sensor3</code> con <strong>8.18 °C</strong> (a las 13:00 UTC), coincidiendo con un descenso generalizado en los valores de todos los sensores.</li>
+<li><strong>Día más caluroso:</strong> <strong>31 de diciembre de 2026</strong> (Registró la temperatura máxima absoluta del periodo en el sensor principal con <strong>27.10 °C</strong> a las 19:00 UTC).</li>
+<li><strong>Día más frío:</strong> <strong>29 de diciembre de 2026</strong> (Registró la temperatura mínima absoluta del periodo en el sensor 3 con <strong>7.88 °C</strong> a las 13:00 UTC).</li>
 </ul>
 <h3>2. Horas de mayor radiación</h3>
-<p>Los niveles de radiación (Visible, Infrarroja y UV) muestran un comportamiento estacional diario predecible, alcanzando sus picos máximos en la franja vespertina:
-*   <strong>Horas pico:</strong> Entre las <strong>17:00 UTC y las 19:00 UTC</strong> de cada día.
-*   <strong>Valores máximos registrados:</strong>
-    *   <strong>Radiación IR:</strong> ~5,857 W/m² (Día 30 a las 18:00 UTC).
-    *   <strong>Radiación Visible:</strong> ~689 W/m² (Día 30 a las 18:00 UTC).
-    *   <strong>Radiación UV:</strong> ~2.29 W/m² (Día 30 a las 18:00 UTC).</p>
-<h3>3. Diagnóstico de fallas en sensores</h3>
-<p>Tras la correlación cruzada de las lecturas térmicas (<code>temp_sensor1</code>, <code>temp_sensor2</code>, <code>temp_sensor3</code>), <strong>no se detectan fallas críticas ni desconexiones totales</strong> (ningún sensor arroja valores nulos, <em>NaN</em> o estáticos en 0). Sin embargo, se observa una <strong>desviación sistemática de calibración (offset térmico)</strong>:
-*   <code>temp_sensor1</code> opera consistentemente como el punto más cálido.
-*   <code>temp_sensor3</code> registra de forma permanente una temperatura inferior de <strong>~1.5 °C a 2.5 °C</strong> en comparación con el sensor 1 bajo las mismas condiciones de presión y humedad. 
-*   <em>Recomendación:</em> Se sugiere realizar una recalibración por software o mantenimiento físico del <code>temp_sensor3</code> para corregir la deriva térmica.</p>
+<p>Los picos máximos de radiación (Visible, Infrarroja y UV) se registran consistentemente en la franja vespertina:
+*   <strong>Radiación Solar (Vis e IR):</strong> El punto máximo ocurre entre las <strong>18:00 UTC y las 19:00 UTC</strong> (con valores que alcanzan hasta <code>689.0</code> en radiación visible y <code>5857.3</code> en radiación IR).
+*   <strong>Radiación UV:</strong> El pico máximo se concentra exactamente a las <strong>19:00 UTC</strong> (llegando a un valor de <code>2.28</code>).</p>
+<h3>3. Diagnóstico de Falla en Sensores</h3>
+<p>Tras la correlación cruzada de las lecturas de temperatura (<code>temp_sensor1</code>, <code>temp_sensor2</code>, <code>temp_sensor3</code>), <strong>no se detectan fallas críticas, desconexiones ni valores atípicos (outliers de hardware)</strong>. 
+*   Los tres sensores muestran una respuesta térmica coherente y proporcional (el <code>sensor1</code> marca consistentemente la temperatura más alta, seguido por el <code>sensor2</code> y el <code>sensor3</code> como el más frío, acorde a su ubicación o exposición física).
+*   La deriva térmica entre los sensores se mantiene estable, lo que indica que <strong>todas las unidades operan dentro de sus parámetros nominales</strong> sin evidencia de deriva por calibración o fallas de circuitería.</p>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
 <p><img alt="Gráfico de Humedad" src="grafico_humedad.png" /></p>
