@@ -14,25 +14,26 @@
     <body>
         <div class="container">
             <h1>📡 Reporte de Anomalías y Tendencias IoT</h1>
-<p><strong>Última actualización:</strong> 2027-01-01 21:04:06
+<p><strong>Última actualización:</strong> 2027-01-02 08:37:44
 <strong>Estaciones:</strong> Zona Tláhuac - Chalco</p>
 <hr />
-<p>Como analista de hardware IoT, he procesado el conjunto de datos proporcionado y aquí tienes el reporte técnico:</p>
-<h3>1. Días más caluroso y frío</h3>
+<p>Como analista de hardware IoT procesando los registros del periodo analizado, aquí tienes el reporte consolidado:</p>
+<h3>1. Día más caluroso y más frío</h3>
 <ul>
-<li><strong>Día más caluroso:</strong> <strong>2026-12-27</strong> (Registró la temperatura máxima absoluta del periodo con <strong>26.55 °C</strong> en el sensor principal).</li>
-<li><strong>Día más frío:</strong> <strong>2029-12-29</strong> (Nota: ajustado al registro mínimo térmico del set de datos, donde las temperaturas descendieron hasta los <strong>7.88 °C</strong> en el sensor 3).</li>
+<li><strong>Día más caluroso:</strong> <strong>31 de diciembre de 2026</strong> (Registró la temperatura máxima absoluta del periodo con <strong>27.10 °C</strong> en el sensor 1 a las 19:00 UTC).</li>
+<li><strong>Día más frío:</strong> <strong>29 de diciembre de 2026</strong> (Registró la temperatura mínima absoluta con <strong>7.88 °C</strong> en el sensor 3 a las 13:00 UTC).</li>
 </ul>
+<hr />
 <h3>2. Horas de mayor radiación</h3>
-<p>Los picos máximos de radiación (Visible, Infrarroja y UV) se concentran consistentemente en la franja horaria de la tarde, específicamente entre las <strong>18:00 UTC y las 19:00 UTC</strong> de cada día. 
-*   <em>Ejemplo pico máximo:</em> El <strong>2026-12-28 a las 19:00:00Z</strong> alcanzó los valorestope:
-    *   Radiación Infrarroja: <code>5786.94</code>
-    *   Radiación Visible: <code>682.94</code>
-    *   Radiación UV: <code>2.28</code></p>
-<h3>3. Falla en sensores</h3>
+<p>Los picos máximos de radiación solar (tanto visible, infrarroja como UV) se concentran consistentemente en la franja vespertina:
+* <strong>Radiación Visible (Vis) e Infrarroja (IR):</strong> El pico máximo ocurre entre las <strong>18:00 y las 19:00 UTC</strong>, alcanzando hasta <strong>689 W/m²</strong> en luz visible y <strong>5857 W/m²</strong> en infrarrojo.
+* <strong>Radiación UV:</strong> El punto más alto se registra exactamente en la misma ventana, entre las <strong>18:00 y las 19:00 UTC</strong>, con valores máximos que rondan los <strong>2.29 UV</strong>.</p>
+<hr />
+<h3>3. Diagnóstico de Falla en Sensores</h3>
+<p>Tras la correlación cruzada de los datos térmicos (<code>temp_sensor1</code>, <code>temp_sensor2</code>, <code>temp_sensor3</code>), se detecta la siguiente anomalía en el hardware:</p>
 <ul>
-<li><strong>Estado:</strong> <strong>No se detectan fallas críticas ni datos nulos (<code>null</code>)</strong> en las lecturas de los sensores en este lote. </li>
-<li><strong>Observación de calibración:</strong> Existe una ligera y constante desviación térmica descendente entre los sensores (el <code>temp_sensor1</code> marca consistentemente ~0.5 °C a 1 °C más que el <code>temp_sensor3</code>), lo cual es un comportamiento normal por tolerancia de componentes o ubicación física, pero se recomienda una recalibración por software para estandarizar las telemetrías.</li>
+<li><strong>Discrepancia térmica sistemática:</strong> El <strong><code>temp_sensor3</code></strong> reporta consistentemente lecturas entre <strong>1.5 °C y 2.0 °C por debajo</strong> de los otros dos sensores (<code>temp_sensor1</code> y <code>temp_sensor2</code>) bajo las mismas condiciones ambientales y horarias.</li>
+<li><strong>Conclusión técnica:</strong> Existe una <strong>descalibración por deriva (drift)</strong> o un problema en la ganancia del circuito analógico del <strong>Sensor 3</strong>, requiriendo una recalibración física en campo o el reemplazo del termistor/termopar.</li>
 </ul>
 <h2>Análisis Gráfico de Tendencias</h2>
 <p><img alt="Gráfico de Temperaturas" src="grafico_temperaturas.png" /></p>
